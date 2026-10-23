@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>footprint</title>
+<meta name="description" content="What can a stranger find out from a name, a number, a domain or a company? footprint asks the public sources, says how sure it is, and runs a second round on what it found. Eight questions, one command each.">
+<meta property="og:title" content="footprint">
+<meta property="og:description" content="What a stranger can find from a name and a number. Eight questions, one command each.">
+<meta property="og:image" content="https://redakarrach.github.io/footprint/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<style>
+  :root { --bg: #0a0908; --acc: #f5b841; --acc-dim: #8a6a1f; --text: #e8e2d6; --dim: #8c8578; --green: #5ff28a; --red: #ff6b6b; --cyan: #7fd7ff; --sel: #16120a; --line: #2a2416; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50; background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0px, rgba(0,0,0,.18) 1px, transparent 1px, transparent 3px); opacity: .5; }
+  body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 49; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%); }
+  a { color: var(--cyan); }
+  pre, .pre { font-family: inherit; margin: 0; white-space: pre-wrap; word-break: break-word; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; min-width: 0; }
+  .status { position: fixed; top: 0; left: 0; right: 0; z-index: 60; background: var(--acc); color: #1a1205; font-weight: 600; font-size: 12.5px; padding: 4px 0; }
+  .status .wrap { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .status .keys { margin-left: auto; font-weight: 400; }
+  .status .keys b { font-weight: 600; }
+  @media (max-width: 640px) { .status .keys { display: none; } }
+  .banner { padding: 56px 0 10px; }
+  .banner pre { color: var(--acc); font-size: clamp(6px, 1.9vw, 14px); line-height: 1.15; text-shadow: 0 0 8px rgba(245,184,65,.35); white-space: pre; overflow: hidden; }
+  .tag { color: var(--dim); margin: 10px 0 0; }
+  .tag b { color: var(--text); font-weight: 400; }
+  .intro { margin: 22px 0 10px; }
+  .intro .k { color: var(--acc); }
+  .step { margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--line); }
+  .q { color: var(--acc); font-weight: 600; font-size: 16px; margin: 0 0 10px; }
+  .q small { color: var(--dim); font-weight: 400; font-size: 12px; display: block; margin-bottom: 4px; letter-spacing: .08em; }
+  .prompt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; cursor: pointer; padding: 6px 8px; margin-left: -8px; border-radius: 3px; }
+  .prompt:hover { background: var(--sel); }
+  .ps1 { color: var(--cyan); flex: 0 0 auto; }
+  .cmd { color: var(--text); min-width: 0; word-break: break-all; }
+  .cmd.ghost { color: var(--dim); }
+  .hint { color: var(--acc-dim); font-size: 12px; }
+  .cur::after { content: "\2588"; color: var(--acc); animation: blink 1s steps(1) infinite; margin-left: 1px; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .out { margin: 6px 0 0 0; color: var(--text); overflow-x: auto; }
+  .out .c { color: var(--dim); }
+  .out .g { color: var(--green); } .out .r { color: var(--red); } .out .y { color: var(--acc); } .out .b { color: var(--cyan); }
+  .out .k { font-weight: 600; }
+  .out .box { white-space: pre; }
+  .menu { margin: 10px 0 0; }
+  .menu button { font-family: inherit; font-size: 13.5px; background: transparent; color: var(--cyan); border: 1px solid #3a3020; border-radius: 3px; padding: 4px 10px; margin: 4px 6px 0 0; cursor: pointer; max-width: 100%; white-space: normal; word-break: break-word; text-align: left; }
+  .menu button:hover, .menu button.on { background: var(--sel); border-color: var(--cyan); }
+  .menu button b { color: var(--acc); font-weight: 600; }
+  .menu .lbl { color: var(--dim); margin-right: 6px; }
+  .next { display: block; margin: 22px 0 0; padding: 12px 10px; text-align: center; color: var(--acc); border: 1px solid var(--acc-dim); border-radius: 4px; cursor: pointer; text-decoration: none; font-weight: 600; letter-spacing: .04em; }
+  .next:hover { background: var(--sel); }
+  .next .arrow { display: block; font-size: 26px; line-height: 1; margin-bottom: 4px; animation: bob 1.4s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(5px); } }
+  .hidden { display: none; }
+  .fin { padding: 40px 0 70px; color: var(--dim); }
+  @media (prefers-reduced-motion: reduce) { .cur::after, .next .arrow { animation: none; } html { scroll-behavior: auto; } body::before { display: none; } }
+</style>
+</head>
+<body>
+<div class="status"><div class="wrap"><span>FOOTPRINT</span><span id="prog">[----------] Q0/8</span><span class="keys"><b>enter</b> run &nbsp; <b>&#8595;</b> next &nbsp; <b>1-9</b> choose &nbsp; <b>r</b> restart</span></div></div>
+<div class="wrap">
+  <div class="banner" id="top">
+<pre> _____ ___   ___ _____ ____  ____  ___ _   _ _____
+|  ___/ _ \ / _ \_   _|  _ \|  _ \|_ _| \ | |_   _|
+| |_ | | | | | | || | | |_) | |_) || ||  \| | | |
+|  _|| |_| | |_| || | |  __/|  _ &lt; | || |\  | | |
+|_|   \___/ \___/ |_| |_|   |_| \_\___|_| \_| |_|</pre>
+    <p class="tag"><b>what a stranger can find from a name and a number</b> &middot; MIT &middot; <a href="https://github.com/RedaKarrach/footprint">github.com/RedaKarrach/footprint</a></p>
+    <p class="intro"><span class="k">What this is for.</span> Someone gets a strange call, or a message that knows a bit too much about them, and asks how they got it. The answer is usually boring: it was already out there, in ten places, and someone put it on one screen. footprint is that screen. You give it what you have, a name, a number, an email, a handle, a domain, a company, and it asks the public sources the way a patient stranger would: sixty sites for the handles, Gravatar, the breach databases, GitHub, Keybase, DNS, the certificate logs, Shodan, the company registers. It says what it found and how sure it is, then runs a second round on what it found.<br><br>Eight questions, one command each. Everything below is what footprint really prints, on a made-up person and a made-up company. Run it on yourself first.<br><br><span class="k">Press enter, or tap the command line, to run the first one.</span></p>
+  </div>
+  <div id="steps"></div>
+  <div class="fin hidden" id="fin">
+    <div class="step">
+      <p class="q"><small>END OF TRANSMISSION</small>Run it yourself.</p>
+      <pre class="out"><span class="ps1">$</span> uv tool install git+https://github.com/RedaKarrach/footprint
+<span class="c"># or: pipx install git+https://github.com/RedaKarrach/footprint</span>
+<span class="ps1">$</span> footprint                                                  <span class="c"># the menu: what do you have?</span>
+<span class="ps1">$</span> footprint person "Jane Doe" -p "+1 415 555 0134" -u janedoe   <span class="c"># a person, from whatever you know</span>
+<span class="ps1">$</span> footprint phone "+1 415 555 0134"                           <span class="c"># a number on its own</span>
+<span class="ps1">$</span> footprint email jane@example.com                            <span class="c"># Gravatar, breaches, the mail domain</span>
+<span class="ps1">$</span> footprint username janedoe                                  <span class="c"># where it exists, what it links to</span>
+<span class="ps1">$</span> footprint domain example.com                                <span class="c"># DNS, registration, subdomains, site, hosts</span>
+<span class="ps1">$</span> footprint company "Acme Inc" -d acme.com                    <span class="c"># registers, GitHub org, handles, the domain</span>
+<span class="ps1">$</span> footprint ip 203.0.113.40                                   <span class="c"># location, network, rDNS, what Shodan saw</span>
+<span class="ps1">$</span> footprint find "Jane Doe" -c "Acme Inc" -d acme.com         <span class="c"># anything, all at once</span>
+<span class="ps1">$</span> footprint demo person --all                                 <span class="c"># this page, in your terminal, no network</span>
+<span class="c"># add --html report.html or --json result.json to any run. --all prints every lead, mention and query.
+# GITHUB_TOKEN raises the GitHub rate limit; HIBP_API_KEY adds Have I Been Pwned to the breach check.</span>
+<span class="c"># what it cannot do</span>
+- Instagram, X, Facebook, LinkedIn, TikTok and Threads block scripts. it prints the queries, you run them.
+- search engines serve CAPTCHAs to scripts. a bad day gives you zero web mentions, not wrong ones.
+- a handle that exists is a lead, not a person. it says which pages show the name; it does not decide.
+- the carrier is the one the number range was allocated to. numbers get ported.
+- it is passive. nothing is scanned, nothing is logged in to. run it on yourself, or on someone who asked.
+<span class="c"># stack</span>
+Python 3.11+ &middot; click &middot; rich &middot; httpx &middot; phonenumbers &middot; dnspython &middot; tests run offline</pre>
+      <p style="margin-top:18px"><a href="https://github.com/RedaKarrach/footprint">source</a> &middot; <a href="https://github.com/RedaKarrach/footprint#readme">README</a> &middot; <a href="https://github.com/RedaKarrach/footprint#what-it-cannot-do">what it cannot do</a> &middot; <a href="#top" id="restart">[r] restart</a> &middot; built by <a href="https://github.com/RedaKarrach">Mohamed Reda Karrach</a>. every name, number, address, domain and company here is made up.</p>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

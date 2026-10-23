@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# run outputs
+*.footprint.json
+*.footprint.html
+out/
+docs/.gif-scratch.txt
+
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

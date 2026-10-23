@@ -1,0 +1,1419 @@
+{
+  "footprint": "0.1.0",
+  "target": {
+    "name": null,
+    "phone": null,
+    "emails": [],
+    "usernames": [],
+    "company": "Halvard Logistics",
+    "domains": [
+      "halvardlogistics.example"
+    ],
+    "ips": [],
+    "country": null,
+    "location": null,
+    "urls": [],
+    "pivots": {
+      "usernames": [
+        "halvardlog",
+        "halvardlogistics"
+      ],
+      "emails": [
+        "post@halvardlogistics.example",
+        "sigrid.halvorsen@halvardlogistics.example",
+        "opensource@halvardlogistics.example"
+      ],
+      "urls": [],
+      "ips": [
+        "203.0.113.40"
+      ]
+    }
+  },
+  "started": "2026-10-24T10:30:00+00:00",
+  "finished": "2026-10-24T10:30:29+00:00",
+  "modules": [
+    "dorks",
+    "usernames",
+    "search",
+    "company",
+    "dns",
+    "registration",
+    "subdomains",
+    "website",
+    "hosts",
+    "gravatar",
+    "breaches"
+  ],
+  "checks": 318,
+  "summary": {
+    "phone": {
+      "confirmed": 0,
+      "strong": 0,
+      "lead": 0,
+      "info": 0
+    },
+    "identity": {
+      "confirmed": 0,
+      "strong": 0,
+      "lead": 0,
+      "info": 0
+    },
+    "company": {
+      "confirmed": 0,
+      "strong": 3,
+      "lead": 1,
+      "info": 0
+    },
+    "profile": {
+      "confirmed": 0,
+      "strong": 3,
+      "lead": 3,
+      "info": 0
+    },
+    "email": {
+      "confirmed": 2,
+      "strong": 1,
+      "lead": 0,
+      "info": 0
+    },
+    "breach": {
+      "confirmed": 0,
+      "strong": 2,
+      "lead": 0,
+      "info": 0
+    },
+    "domain": {
+      "confirmed": 1,
+      "strong": 0,
+      "lead": 0,
+      "info": 0
+    },
+    "dns": {
+      "confirmed": 6,
+      "strong": 0,
+      "lead": 0,
+      "info": 0
+    },
+    "subdomain": {
+      "confirmed": 15,
+      "strong": 0,
+      "lead": 0,
+      "info": 0
+    },
+    "website": {
+      "confirmed": 6,
+      "strong": 0,
+      "lead": 0,
+      "info": 2
+    },
+    "host": {
+      "confirmed": 0,
+      "strong": 7,
+      "lead": 0,
+      "info": 0
+    },
+    "mention": {
+      "confirmed": 0,
+      "strong": 0,
+      "lead": 4,
+      "info": 0
+    },
+    "dork": {
+      "confirmed": 0,
+      "strong": 0,
+      "lead": 0,
+      "info": 25
+    }
+  },
+  "findings": [
+    {
+      "category": "dork",
+      "title": "the company page on LinkedIn",
+      "value": "\"Halvard Logistics\" site:linkedin.com/company",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22Halvard+Logistics%22+site%3Alinkedin.com%2Fcompany",
+        "bing": "https://www.bing.com/search?q=%22Halvard+Logistics%22+site%3Alinkedin.com%2Fcompany",
+        "ddg": "https://duckduckgo.com/?q=%22Halvard+Logistics%22+site%3Alinkedin.com%2Fcompany"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "people who work there",
+      "value": "\"Halvard Logistics\" site:linkedin.com/in",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22Halvard+Logistics%22+site%3Alinkedin.com%2Fin",
+        "bing": "https://www.bing.com/search?q=%22Halvard+Logistics%22+site%3Alinkedin.com%2Fin",
+        "ddg": "https://duckduckgo.com/?q=%22Halvard+Logistics%22+site%3Alinkedin.com%2Fin"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "people who say they work there",
+      "value": "\"at Halvard Logistics\" (site:linkedin.com/in OR site:x.com OR site:github.com)",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22at+Halvard+Logistics%22+%28site%3Alinkedin.com%2Fin+OR+site%3Ax.com+OR+site%3Agithub.com%29",
+        "bing": "https://www.bing.com/search?q=%22at+Halvard+Logistics%22+%28site%3Alinkedin.com%2Fin+OR+site%3Ax.com+OR+site%3Agithub.com%29",
+        "ddg": "https://duckduckgo.com/?q=%22at+Halvard+Logistics%22+%28site%3Alinkedin.com%2Fin+OR+site%3Ax.com+OR+site%3Agithub.com%29"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "funding and ownership",
+      "value": "\"Halvard Logistics\" (site:crunchbase.com OR site:pitchbook.com OR site:opencorporates.com)",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22Halvard+Logistics%22+%28site%3Acrunchbase.com+OR+site%3Apitchbook.com+OR+site%3Aopencorporates.com%29",
+        "bing": "https://www.bing.com/search?q=%22Halvard+Logistics%22+%28site%3Acrunchbase.com+OR+site%3Apitchbook.com+OR+site%3Aopencorporates.com%29",
+        "ddg": "https://duckduckgo.com/?q=%22Halvard+Logistics%22+%28site%3Acrunchbase.com+OR+site%3Apitchbook.com+OR+site%3Aopencorporates.com%29"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "what employees say",
+      "value": "\"Halvard Logistics\" (site:glassdoor.com OR site:indeed.com)",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22Halvard+Logistics%22+%28site%3Aglassdoor.com+OR+site%3Aindeed.com%29",
+        "bing": "https://www.bing.com/search?q=%22Halvard+Logistics%22+%28site%3Aglassdoor.com+OR+site%3Aindeed.com%29",
+        "ddg": "https://duckduckgo.com/?q=%22Halvard+Logistics%22+%28site%3Aglassdoor.com+OR+site%3Aindeed.com%29"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "open roles, which say what they run",
+      "value": "\"Halvard Logistics\" (site:greenhouse.io OR site:lever.co OR site:workable.com OR site:jobs.ashbyhq.com)",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22Halvard+Logistics%22+%28site%3Agreenhouse.io+OR+site%3Alever.co+OR+site%3Aworkable.com+OR+site%3Ajobs.ashbyhq.com%29",
+        "bing": "https://www.bing.com/search?q=%22Halvard+Logistics%22+%28site%3Agreenhouse.io+OR+site%3Alever.co+OR+site%3Aworkable.com+OR+site%3Ajobs.ashbyhq.com%29",
+        "ddg": "https://duckduckgo.com/?q=%22Halvard+Logistics%22+%28site%3Agreenhouse.io+OR+site%3Alever.co+OR+site%3Aworkable.com+OR+site%3Ajobs.ashbyhq.com%29"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "news",
+      "value": "\"Halvard Logistics\" (announces OR raises OR acquires OR lawsuit OR breach)",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22Halvard+Logistics%22+%28announces+OR+raises+OR+acquires+OR+lawsuit+OR+breach%29",
+        "bing": "https://www.bing.com/search?q=%22Halvard+Logistics%22+%28announces+OR+raises+OR+acquires+OR+lawsuit+OR+breach%29",
+        "ddg": "https://duckduckgo.com/?q=%22Halvard+Logistics%22+%28announces+OR+raises+OR+acquires+OR+lawsuit+OR+breach%29"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "code and keys left on GitHub",
+      "value": "\"Halvard Logistics\" site:github.com",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22Halvard+Logistics%22+site%3Agithub.com",
+        "bing": "https://www.bing.com/search?q=%22Halvard+Logistics%22+site%3Agithub.com",
+        "ddg": "https://duckduckgo.com/?q=%22Halvard+Logistics%22+site%3Agithub.com"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "documents",
+      "value": "\"Halvard Logistics\" (filetype:pdf OR filetype:pptx OR filetype:xlsx)",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22Halvard+Logistics%22+%28filetype%3Apdf+OR+filetype%3Apptx+OR+filetype%3Axlsx%29",
+        "bing": "https://www.bing.com/search?q=%22Halvard+Logistics%22+%28filetype%3Apdf+OR+filetype%3Apptx+OR+filetype%3Axlsx%29",
+        "ddg": "https://duckduckgo.com/?q=%22Halvard+Logistics%22+%28filetype%3Apdf+OR+filetype%3Apptx+OR+filetype%3Axlsx%29"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "social accounts",
+      "value": "\"Halvard Logistics\" (site:x.com OR site:instagram.com OR site:facebook.com OR site:youtube.com OR site:tiktok.com)",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22Halvard+Logistics%22+%28site%3Ax.com+OR+site%3Ainstagram.com+OR+site%3Afacebook.com+OR+site%3Ayoutube.com+OR+site%3Atiktok.com%29",
+        "bing": "https://www.bing.com/search?q=%22Halvard+Logistics%22+%28site%3Ax.com+OR+site%3Ainstagram.com+OR+site%3Afacebook.com+OR+site%3Ayoutube.com+OR+site%3Atiktok.com%29",
+        "ddg": "https://duckduckgo.com/?q=%22Halvard+Logistics%22+%28site%3Ax.com+OR+site%3Ainstagram.com+OR+site%3Afacebook.com+OR+site%3Ayoutube.com+OR+site%3Atiktok.com%29"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "everything on the site",
+      "value": "site:halvardlogistics.example",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=site%3Ahalvardlogistics.example",
+        "bing": "https://www.bing.com/search?q=site%3Ahalvardlogistics.example",
+        "ddg": "https://duckduckgo.com/?q=site%3Ahalvardlogistics.example"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "subdomains Google knows",
+      "value": "site:*.halvardlogistics.example -site:www.halvardlogistics.example",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=site%3A%2A.halvardlogistics.example+-site%3Awww.halvardlogistics.example",
+        "bing": "https://www.bing.com/search?q=site%3A%2A.halvardlogistics.example+-site%3Awww.halvardlogistics.example",
+        "ddg": "https://duckduckgo.com/?q=site%3A%2A.halvardlogistics.example+-site%3Awww.halvardlogistics.example"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "documents on the site",
+      "value": "site:halvardlogistics.example (filetype:pdf OR filetype:doc OR filetype:docx OR filetype:xls OR filetype:xlsx OR filetype:csv OR filetype:txt)",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=site%3Ahalvardlogistics.example+%28filetype%3Apdf+OR+filetype%3Adoc+OR+filetype%3Adocx+OR+filetype%3Axls+OR+filetype%3Axlsx+OR+filetype%3Acsv+OR+filetype%3Atxt%29",
+        "bing": "https://www.bing.com/search?q=site%3Ahalvardlogistics.example+%28filetype%3Apdf+OR+filetype%3Adoc+OR+filetype%3Adocx+OR+filetype%3Axls+OR+filetype%3Axlsx+OR+filetype%3Acsv+OR+filetype%3Atxt%29",
+        "ddg": "https://duckduckgo.com/?q=site%3Ahalvardlogistics.example+%28filetype%3Apdf+OR+filetype%3Adoc+OR+filetype%3Adocx+OR+filetype%3Axls+OR+filetype%3Axlsx+OR+filetype%3Acsv+OR+filetype%3Atxt%29"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "login and admin pages",
+      "value": "site:halvardlogistics.example (inurl:login OR inurl:admin OR inurl:signin OR inurl:portal OR intitle:login)",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=site%3Ahalvardlogistics.example+%28inurl%3Alogin+OR+inurl%3Aadmin+OR+inurl%3Asignin+OR+inurl%3Aportal+OR+intitle%3Alogin%29",
+        "bing": "https://www.bing.com/search?q=site%3Ahalvardlogistics.example+%28inurl%3Alogin+OR+inurl%3Aadmin+OR+inurl%3Asignin+OR+inurl%3Aportal+OR+intitle%3Alogin%29",
+        "ddg": "https://duckduckgo.com/?q=site%3Ahalvardlogistics.example+%28inurl%3Alogin+OR+inurl%3Aadmin+OR+inurl%3Asignin+OR+inurl%3Aportal+OR+intitle%3Alogin%29"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "directory listings and config",
+      "value": "site:halvardlogistics.example (intitle:\"index of\" OR inurl:.env OR inurl:config OR inurl:backup OR ext:sql OR ext:log)",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=site%3Ahalvardlogistics.example+%28intitle%3A%22index+of%22+OR+inurl%3A.env+OR+inurl%3Aconfig+OR+inurl%3Abackup+OR+ext%3Asql+OR+ext%3Alog%29",
+        "bing": "https://www.bing.com/search?q=site%3Ahalvardlogistics.example+%28intitle%3A%22index+of%22+OR+inurl%3A.env+OR+inurl%3Aconfig+OR+inurl%3Abackup+OR+ext%3Asql+OR+ext%3Alog%29",
+        "ddg": "https://duckduckgo.com/?q=site%3Ahalvardlogistics.example+%28intitle%3A%22index+of%22+OR+inurl%3A.env+OR+inurl%3Aconfig+OR+inurl%3Abackup+OR+ext%3Asql+OR+ext%3Alog%29"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "email addresses at the domain",
+      "value": "\"@halvardlogistics.example\"",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22%40halvardlogistics.example%22",
+        "bing": "https://www.bing.com/search?q=%22%40halvardlogistics.example%22",
+        "ddg": "https://duckduckgo.com/?q=%22%40halvardlogistics.example%22"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "the domain in pastes and code",
+      "value": "\"halvardlogistics.example\" (site:pastebin.com OR site:github.com OR site:gitlab.com)",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22halvardlogistics.example%22+%28site%3Apastebin.com+OR+site%3Agithub.com+OR+site%3Agitlab.com%29",
+        "bing": "https://www.bing.com/search?q=%22halvardlogistics.example%22+%28site%3Apastebin.com+OR+site%3Agithub.com+OR+site%3Agitlab.com%29",
+        "ddg": "https://duckduckgo.com/?q=%22halvardlogistics.example%22+%28site%3Apastebin.com+OR+site%3Agithub.com+OR+site%3Agitlab.com%29"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "who links to it",
+      "value": "\"halvardlogistics.example\" -site:halvardlogistics.example",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22halvardlogistics.example%22+-site%3Ahalvardlogistics.example",
+        "bing": "https://www.bing.com/search?q=%22halvardlogistics.example%22+-site%3Ahalvardlogistics.example",
+        "ddg": "https://duckduckgo.com/?q=%22halvardlogistics.example%22+-site%3Ahalvardlogistics.example"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "what Shodan has",
+      "value": "https://www.shodan.io/search?query=hostname%3Ahalvardlogistics.example",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.shodan.io/search?query=hostname%3Ahalvardlogistics.example"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "what Censys has",
+      "value": "https://search.censys.io/search?resource=hosts&q=halvardlogistics.example",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://search.censys.io/search?resource=hosts&q=halvardlogistics.example"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "certificates",
+      "value": "https://crt.sh/?q=%25.halvardlogistics.example",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://crt.sh/?q=%25.halvardlogistics.example"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "the history of the site",
+      "value": "https://web.archive.org/web/*/halvardlogistics.example",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://web.archive.org/web/*/halvardlogistics.example"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "URLs the Wayback Machine has",
+      "value": "https://web.archive.org/cdx/search/cdx?url=halvardlogistics.example/*&output=txt&fl=original&collapse=urlkey&limit=500",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://web.archive.org/cdx/search/cdx?url=halvardlogistics.example/*&output=txt&fl=original&collapse=urlkey&limit=500"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "DNS history and neighbours",
+      "value": "https://securitytrails.com/domain/halvardlogistics.example/history/a",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://securitytrails.com/domain/halvardlogistics.example/history/a"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "reputation",
+      "value": "https://www.virustotal.com/gui/domain/halvardlogistics.example",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.virustotal.com/gui/domain/halvardlogistics.example"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "company",
+      "title": "Wikidata",
+      "value": "https://www.wikidata.org/wiki/Q98765432",
+      "source": "Wikidata",
+      "confidence": "strong",
+      "evidence": "Halvard Logistics: Norwegian freight forwarding company / founded 2009-04-01 / https://halvardlogistics.example",
+      "details": {
+        "id": "Q98765432",
+        "label": "Halvard Logistics",
+        "description": "Norwegian freight forwarding company",
+        "website": "https://halvardlogistics.example",
+        "founded": "2009-04-01",
+        "wikipedia": ""
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "company",
+      "title": "GitHub organisation",
+      "value": "https://github.com/halvard-logistics",
+      "source": "GitHub",
+      "confidence": "strong",
+      "evidence": "name matches / Halvard Logistics / 6 public members / Bergen, Norway",
+      "details": {
+        "username": "halvard-logistics",
+        "display_name": "Halvard Logistics",
+        "description": "Tools we open source: a customs-form validator, a Kafka connector",
+        "website": "https://halvardlogistics.example",
+        "location": "Bergen, Norway",
+        "email": "opensource@halvardlogistics.example",
+        "twitter": "halvardlog",
+        "public_repos": 9,
+        "created": "2018-09-14",
+        "public_members": [
+          "sigrid-h",
+          "tomasberg",
+          "lkn",
+          "ole-dev",
+          "annikat",
+          "pvs"
+        ],
+        "category": "dev"
+      },
+      "pivots": [
+        {
+          "kind": "username",
+          "value": "halvardlog",
+          "confidence": "strong"
+        },
+        {
+          "kind": "email",
+          "value": "opensource@halvardlogistics.example",
+          "confidence": "strong"
+        }
+      ],
+      "round": 0
+    },
+    {
+      "category": "company",
+      "title": "Registered company",
+      "value": "https://opencorporates.com/companies/no/993456789",
+      "source": "OpenCorporates",
+      "confidence": "strong",
+      "evidence": "HALVARD LOGISTICS AS / NO 993456789 / Active / incorporated 2009-04-01",
+      "details": {
+        "name": "HALVARD LOGISTICS AS",
+        "number": "993456789",
+        "jurisdiction": "no",
+        "status": "Active",
+        "incorporated": "2009-04-01",
+        "type": "Aksjeselskap",
+        "address": "Strandgaten 12, 5013 Bergen"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "company",
+      "title": "Registered company",
+      "value": "https://opencorporates.com/companies/gb/11223344",
+      "source": "OpenCorporates",
+      "confidence": "lead",
+      "evidence": "HALVARD LOGISTICS (UK) LIMITED / GB 11223344 / Dissolved / incorporated 2016-02-10",
+      "details": {
+        "name": "HALVARD LOGISTICS (UK) LIMITED",
+        "number": "11223344",
+        "jurisdiction": "gb",
+        "status": "Dissolved",
+        "incorporated": "2016-02-10",
+        "dissolved": "2021-08-30"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "Mastodon",
+      "value": "https://mastodon.social/@halvardlogistics",
+      "source": "Mastodon",
+      "confidence": "strong",
+      "evidence": "page shows the full name / Halvard Logistics",
+      "details": {
+        "username": "halvardlogistics",
+        "display_name": "Halvard Logistics",
+        "category": "social"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "YouTube",
+      "value": "https://www.youtube.com/@halvardlogistics",
+      "source": "YouTube",
+      "confidence": "strong",
+      "evidence": "page shows the full name / Halvard Logistics - YouTube",
+      "details": {
+        "username": "halvardlogistics",
+        "display_name": "Halvard Logistics - YouTube",
+        "category": "media"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "Docker Hub",
+      "value": "https://hub.docker.com/u/halvardlogistics",
+      "source": "Docker Hub",
+      "confidence": "lead",
+      "evidence": "handle exists; name not seen on the page",
+      "details": {
+        "username": "halvardlogistics",
+        "display_name": "",
+        "category": "dev"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "Pinterest",
+      "value": "https://www.pinterest.com/halvard/",
+      "source": "Pinterest",
+      "confidence": "lead",
+      "evidence": "handle exists; name not seen on the page",
+      "details": {
+        "username": "halvard",
+        "display_name": "",
+        "category": "social"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "Telegram",
+      "value": "https://t.me/halvard",
+      "source": "Telegram",
+      "confidence": "lead",
+      "evidence": "handle exists; name not seen on the page",
+      "details": {
+        "username": "halvard",
+        "display_name": "",
+        "category": "social"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "Mastodon",
+      "value": "https://mastodon.social/@halvardlog",
+      "source": "Mastodon",
+      "confidence": "strong",
+      "evidence": "page shows the full name / Halvard Logistics",
+      "details": {
+        "username": "halvardlog",
+        "display_name": "Halvard Logistics",
+        "category": "social"
+      },
+      "pivots": [],
+      "round": 1
+    },
+    {
+      "category": "email",
+      "title": "On the website",
+      "value": "post@halvardlogistics.example",
+      "source": "website",
+      "confidence": "confirmed",
+      "evidence": "printed on halvardlogistics.example",
+      "details": {
+        "email": "post@halvardlogistics.example",
+        "domain": "halvardlogistics.example"
+      },
+      "pivots": [
+        {
+          "kind": "email",
+          "value": "post@halvardlogistics.example",
+          "confidence": "strong"
+        }
+      ],
+      "round": 0
+    },
+    {
+      "category": "email",
+      "title": "On the website",
+      "value": "sigrid.halvorsen@halvardlogistics.example",
+      "source": "website",
+      "confidence": "confirmed",
+      "evidence": "printed on halvardlogistics.example",
+      "details": {
+        "email": "sigrid.halvorsen@halvardlogistics.example",
+        "domain": "halvardlogistics.example"
+      },
+      "pivots": [
+        {
+          "kind": "email",
+          "value": "sigrid.halvorsen@halvardlogistics.example",
+          "confidence": "strong"
+        }
+      ],
+      "round": 0
+    },
+    {
+      "category": "email",
+      "title": "In data breaches",
+      "value": "sigrid.halvorsen@halvardlogistics.example",
+      "source": "breaches",
+      "confidence": "strong",
+      "evidence": "2 breach(es): Dropbox, LinkedIn",
+      "details": {
+        "email": "sigrid.halvorsen@halvardlogistics.example",
+        "breaches": [
+          "Dropbox",
+          "LinkedIn"
+        ]
+      },
+      "pivots": [],
+      "round": 1
+    },
+    {
+      "category": "breach",
+      "title": "LinkedIn",
+      "value": "sigrid.halvorsen@halvardlogistics.example in LinkedIn",
+      "source": "XposedOrNot",
+      "confidence": "strong",
+      "evidence": "In 2012, LinkedIn's hashed passwords and emails were taken; the full set surfaced in 2016.",
+      "details": {
+        "email": "sigrid.halvorsen@halvardlogistics.example",
+        "breach": "LinkedIn",
+        "domain": "linkedin.com",
+        "date": "2012-05",
+        "data": "Emails;Passwords"
+      },
+      "pivots": [],
+      "round": 1
+    },
+    {
+      "category": "breach",
+      "title": "Dropbox",
+      "value": "sigrid.halvorsen@halvardlogistics.example in Dropbox",
+      "source": "XposedOrNot",
+      "confidence": "strong",
+      "evidence": "In mid-2012, Dropbox suffered a breach which exposed the stored credentials of tens of millions of users.",
+      "details": {
+        "email": "sigrid.halvorsen@halvardlogistics.example",
+        "breach": "Dropbox",
+        "domain": "dropbox.com",
+        "date": "2012-07",
+        "data": "Emails;Passwords"
+      },
+      "pivots": [],
+      "round": 1
+    },
+    {
+      "category": "domain",
+      "title": "Registration",
+      "value": "halvardlogistics.example",
+      "source": "RDAP",
+      "confidence": "confirmed",
+      "evidence": "registered 2009-03-28; expires 2027-03-28; at Domeneshop AS; registrant: Halvard Logistics AS (NO)",
+      "details": {
+        "domain": "halvardlogistics.example",
+        "registrar": "Domeneshop AS",
+        "registered": "2009-03-28",
+        "updated": "2026-02-14",
+        "expires": "2027-03-28",
+        "registrant": "Halvard Logistics AS",
+        "registrant_country": "NO",
+        "abuse": "abuse@domeneshop.example",
+        "nameservers": [
+          "ns1.hyp.net",
+          "ns2.hyp.net"
+        ],
+        "status": [
+          "active"
+        ]
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dns",
+      "title": "Addresses",
+      "value": "203.0.113.40",
+      "source": "dns",
+      "confidence": "confirmed",
+      "evidence": "halvardlogistics.example points here",
+      "details": {
+        "domain": "halvardlogistics.example",
+        "a": [
+          "203.0.113.40"
+        ],
+        "aaaa": [],
+        "cname": []
+      },
+      "pivots": [
+        {
+          "kind": "ip",
+          "value": "203.0.113.40",
+          "confidence": "strong"
+        }
+      ],
+      "round": 0
+    },
+    {
+      "category": "dns",
+      "title": "Name servers",
+      "value": "ns1.hyp.net, ns2.hyp.net",
+      "source": "dns",
+      "confidence": "confirmed",
+      "evidence": "who serves the zone; usually says who hosts the DNS",
+      "details": {
+        "domain": "halvardlogistics.example"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dns",
+      "title": "Mail",
+      "value": "aspmx.l.google.com, alt1.aspmx.l.google.com",
+      "source": "dns",
+      "confidence": "confirmed",
+      "evidence": "mail for @halvardlogistics.example goes to Google Workspace",
+      "details": {
+        "domain": "halvardlogistics.example",
+        "provider": "Google Workspace"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dns",
+      "title": "SPF",
+      "value": "v=spf1 include:_spf.google.com include:servers.mcsv.net ~all",
+      "source": "dns",
+      "confidence": "confirmed",
+      "evidence": "sends through _spf.google.com, servers.mcsv.net; soft fail",
+      "details": {
+        "domain": "halvardlogistics.example",
+        "includes": [
+          "_spf.google.com",
+          "servers.mcsv.net"
+        ],
+        "policy": "~all"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dns",
+      "title": "DMARC",
+      "value": "v=DMARC1; p=none; rua=mailto:dmarc@halvardlogistics.example",
+      "source": "dns",
+      "confidence": "confirmed",
+      "evidence": "monitor only: spoofed mail is still delivered",
+      "details": {
+        "domain": "halvardlogistics.example",
+        "policy": "none"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dns",
+      "title": "TXT verifications",
+      "value": "MS, atlassian, google, zoom",
+      "source": "dns",
+      "confidence": "confirmed",
+      "evidence": "services the domain was verified with: a list of what the organisation uses",
+      "details": {
+        "domain": "halvardlogistics.example"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "website",
+      "title": "Front page",
+      "value": "https://halvardlogistics.example/",
+      "source": "website",
+      "confidence": "confirmed",
+      "evidence": "Halvard Logistics: freight forwarding from Bergen to anywhere / Sea, road and air freight, customs clearance and warehousing since 2009.",
+      "details": {
+        "domain": "halvardlogistics.example",
+        "title": "Halvard Logistics: freight forwarding from Bergen to anywhere",
+        "status": 200
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "website",
+      "title": "Runs on",
+      "value": "WordPress 6.4.2, Elementor, Google Tag Manager, Hotjar, jQuery, server: nginx, behind Cloudflare",
+      "source": "website",
+      "confidence": "confirmed",
+      "evidence": "from markup, script URLs and response headers",
+      "details": {
+        "domain": "halvardlogistics.example"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "website",
+      "title": "Phone number on the site",
+      "value": "+47 55 55 01 23",
+      "source": "website",
+      "confidence": "confirmed",
+      "evidence": "printed on halvardlogistics.example",
+      "details": {
+        "domain": "halvardlogistics.example"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "website",
+      "title": "Social links",
+      "value": "linkedin: https://www.linkedin.com/company/halvard-logistics, facebook: https://www.facebook.com/halvardlogistics, x: https://x.com/halvardlog, youtube: https://www.youtube.com/@halvardlogistics",
+      "source": "website",
+      "confidence": "confirmed",
+      "evidence": "accounts the site links to",
+      "details": {
+        "domain": "halvardlogistics.example"
+      },
+      "pivots": [
+        {
+          "kind": "username",
+          "value": "halvardlog",
+          "confidence": "strong"
+        },
+        {
+          "kind": "username",
+          "value": "halvardlogistics",
+          "confidence": "strong"
+        }
+      ],
+      "round": 0
+    },
+    {
+      "category": "website",
+      "title": "Security headers",
+      "value": "missing CSP, X-Frame-Options, Permissions-Policy",
+      "source": "website",
+      "confidence": "info",
+      "evidence": "a rough read of how much care went into the site",
+      "details": {
+        "domain": "halvardlogistics.example",
+        "missing": [
+          "CSP",
+          "X-Frame-Options",
+          "Permissions-Policy"
+        ]
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "website",
+      "title": "Cookies set",
+      "value": "PHPSESSID, _hjSession",
+      "source": "website",
+      "confidence": "info",
+      "evidence": "on the first visit, before any consent",
+      "details": {
+        "domain": "halvardlogistics.example"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "website",
+      "title": "robots.txt asks crawlers to skip",
+      "value": "/wp-admin/, /kundeportal/, /docs-internal/, /wp-content/uploads/2021/tenders/",
+      "source": "website",
+      "confidence": "confirmed",
+      "evidence": "4 paths; what a site hides from search engines is often what is worth a look",
+      "details": {
+        "domain": "halvardlogistics.example"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "website",
+      "title": "Wayback Machine",
+      "value": "http://web.archive.org/web/20090612000000/http://halvardlogistics.example/",
+      "source": "Wayback",
+      "confidence": "confirmed",
+      "evidence": "first snapshot 2009-06-12, latest 2026-10-19",
+      "details": {
+        "domain": "halvardlogistics.example",
+        "first": "2009-06-12",
+        "last": "2026-10-19"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "subdomain",
+      "title": "Interesting host",
+      "value": "vpn.halvardlogistics.example",
+      "source": "crt.sh",
+      "confidence": "confirmed",
+      "evidence": "certificate first seen 2020-03-18; the name suggests an internal or admin system",
+      "details": {
+        "domain": "halvardlogistics.example",
+        "first_seen": "2020-03-18",
+        "interesting": true
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "subdomain",
+      "title": "Interesting host",
+      "value": "mail.halvardlogistics.example",
+      "source": "crt.sh",
+      "confidence": "confirmed",
+      "evidence": "certificate first seen 2015-01-09; the name suggests an internal or admin system",
+      "details": {
+        "domain": "halvardlogistics.example",
+        "first_seen": "2015-01-09",
+        "interesting": true
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "subdomain",
+      "title": "Interesting host",
+      "value": "staging.halvardlogistics.example",
+      "source": "crt.sh",
+      "confidence": "confirmed",
+      "evidence": "certificate first seen 2023-11-02; the name suggests an internal or admin system",
+      "details": {
+        "domain": "halvardlogistics.example",
+        "first_seen": "2023-11-02",
+        "interesting": true
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "subdomain",
+      "title": "Interesting host",
+      "value": "jira.halvardlogistics.example",
+      "source": "crt.sh",
+      "confidence": "confirmed",
+      "evidence": "certificate first seen 2019-06-27; the name suggests an internal or admin system",
+      "details": {
+        "domain": "halvardlogistics.example",
+        "first_seen": "2019-06-27",
+        "interesting": true
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "subdomain",
+      "title": "Interesting host",
+      "value": "api.halvardlogistics.example",
+      "source": "crt.sh",
+      "confidence": "confirmed",
+      "evidence": "certificate first seen 2021-08-15; the name suggests an internal or admin system",
+      "details": {
+        "domain": "halvardlogistics.example",
+        "first_seen": "2021-08-15",
+        "interesting": true
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "subdomain",
+      "title": "Host",
+      "value": "www.halvardlogistics.example",
+      "source": "crt.sh",
+      "confidence": "confirmed",
+      "evidence": "seen in a certificate",
+      "details": {
+        "domain": "halvardlogistics.example",
+        "first_seen": "",
+        "interesting": false
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "subdomain",
+      "title": "Host",
+      "value": "kundeportal.halvardlogistics.example",
+      "source": "crt.sh",
+      "confidence": "confirmed",
+      "evidence": "seen in a certificate",
+      "details": {
+        "domain": "halvardlogistics.example",
+        "first_seen": "",
+        "interesting": false
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "subdomain",
+      "title": "Host",
+      "value": "track.halvardlogistics.example",
+      "source": "crt.sh",
+      "confidence": "confirmed",
+      "evidence": "seen in a certificate",
+      "details": {
+        "domain": "halvardlogistics.example",
+        "first_seen": "",
+        "interesting": false
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "subdomain",
+      "title": "Host",
+      "value": "blog.halvardlogistics.example",
+      "source": "crt.sh",
+      "confidence": "confirmed",
+      "evidence": "seen in a certificate",
+      "details": {
+        "domain": "halvardlogistics.example",
+        "first_seen": "",
+        "interesting": false
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "subdomain",
+      "title": "Host",
+      "value": "cdn.halvardlogistics.example",
+      "source": "crt.sh",
+      "confidence": "confirmed",
+      "evidence": "seen in a certificate",
+      "details": {
+        "domain": "halvardlogistics.example",
+        "first_seen": "",
+        "interesting": false
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "subdomain",
+      "title": "Host",
+      "value": "shop.halvardlogistics.example",
+      "source": "crt.sh",
+      "confidence": "confirmed",
+      "evidence": "seen in a certificate",
+      "details": {
+        "domain": "halvardlogistics.example",
+        "first_seen": "",
+        "interesting": false
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "subdomain",
+      "title": "Host",
+      "value": "autodiscover2.halvardlogistics.example",
+      "source": "crt.sh",
+      "confidence": "confirmed",
+      "evidence": "seen in a certificate",
+      "details": {
+        "domain": "halvardlogistics.example",
+        "first_seen": "",
+        "interesting": false
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "subdomain",
+      "title": "Host",
+      "value": "old-www.halvardlogistics.example",
+      "source": "crt.sh",
+      "confidence": "confirmed",
+      "evidence": "seen in a certificate",
+      "details": {
+        "domain": "halvardlogistics.example",
+        "first_seen": "",
+        "interesting": false
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "subdomain",
+      "title": "Host",
+      "value": "events.halvardlogistics.example",
+      "source": "crt.sh",
+      "confidence": "confirmed",
+      "evidence": "seen in a certificate",
+      "details": {
+        "domain": "halvardlogistics.example",
+        "first_seen": "",
+        "interesting": false
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "subdomain",
+      "title": "Host",
+      "value": "static.halvardlogistics.example",
+      "source": "crt.sh",
+      "confidence": "confirmed",
+      "evidence": "seen in a certificate",
+      "details": {
+        "domain": "halvardlogistics.example",
+        "first_seen": "",
+        "interesting": false
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "host",
+      "title": "Address",
+      "value": "203.0.113.40",
+      "source": "ip-api",
+      "confidence": "strong",
+      "evidence": "Bergen, Vestland, Norway / Nordic Cloud AS / AS64500 Nordic Cloud / hosting",
+      "details": {
+        "ip": "203.0.113.40",
+        "country": "Norway",
+        "city": "Bergen",
+        "isp": "Nordic Cloud AS",
+        "as": "AS64500 Nordic Cloud",
+        "flags": [
+          "hosting"
+        ]
+      },
+      "pivots": [],
+      "round": 1
+    },
+    {
+      "category": "host",
+      "title": "Reverse DNS",
+      "value": "web3.nordiccloud.example",
+      "source": "dns",
+      "confidence": "strong",
+      "evidence": "203.0.113.40 answers to this name",
+      "details": {
+        "ip": "203.0.113.40"
+      },
+      "pivots": [],
+      "round": 1
+    },
+    {
+      "category": "host",
+      "title": "Block owner",
+      "value": "203.0.113.40",
+      "source": "RDAP",
+      "confidence": "strong",
+      "evidence": "NORDICCLOUD-NET / Nordic Cloud AS / NO / abuse: abuse@nordiccloud.example",
+      "details": {
+        "ip": "203.0.113.40",
+        "network": "NORDICCLOUD-NET",
+        "org": "Nordic Cloud AS",
+        "country": "NO",
+        "abuse": "abuse@nordiccloud.example"
+      },
+      "pivots": [],
+      "round": 1
+    },
+    {
+      "category": "host",
+      "title": "Open ports (Shodan)",
+      "value": "22, 80, 443, 8443",
+      "source": "Shodan InternetDB",
+      "confidence": "strong",
+      "evidence": "as last seen by Shodan's crawlers; footprint did not scan anything",
+      "details": {
+        "ip": "203.0.113.40",
+        "ports": [
+          22,
+          80,
+          443,
+          8443
+        ]
+      },
+      "pivots": [],
+      "round": 1
+    },
+    {
+      "category": "host",
+      "title": "Software (Shodan)",
+      "value": "nginx:nginx, openbsd:openssh:8.9, php:php:8.1",
+      "source": "Shodan InternetDB",
+      "confidence": "strong",
+      "evidence": "from service banners",
+      "details": {
+        "ip": "203.0.113.40"
+      },
+      "pivots": [],
+      "round": 1
+    },
+    {
+      "category": "host",
+      "title": "Known CVEs (Shodan)",
+      "value": "CVE-2023-38408, CVE-2023-51385, CVE-2024-6387",
+      "source": "Shodan InternetDB",
+      "confidence": "strong",
+      "evidence": "3 CVEs matched to the banners; unverified, but a hint of patch hygiene",
+      "details": {
+        "ip": "203.0.113.40",
+        "vulns": [
+          "CVE-2023-38408",
+          "CVE-2023-51385",
+          "CVE-2024-6387"
+        ]
+      },
+      "pivots": [],
+      "round": 1
+    },
+    {
+      "category": "host",
+      "title": "Other names on this address",
+      "value": "halvardlogistics.example, www.halvardlogistics.example, kundeportal.halvardlogistics.example",
+      "source": "Shodan InternetDB",
+      "confidence": "strong",
+      "evidence": "sites sharing the server",
+      "details": {
+        "ip": "203.0.113.40"
+      },
+      "pivots": [],
+      "round": 1
+    },
+    {
+      "category": "mention",
+      "title": "Halvard Logistics fined after customs data left on open server",
+      "value": "https://bergensnytt.example/naeringsliv/halvard-logistics-datatilsynet",
+      "source": "Bing",
+      "confidence": "lead",
+      "evidence": "the company is named on the page",
+      "details": {
+        "query": "\"Halvard Logistics\" (news OR announces OR raises OR acquires)",
+        "kind": "company news",
+        "snippet": "The Bergen freight forwarder was fined 400,000 NOK by Datatilsynet after a customer portal backup was reachable without a password for eleven days.",
+        "engine": "Bing"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "mention",
+      "title": "Halvard Logistics | LinkedIn",
+      "value": "https://www.linkedin.com/company/halvard-logistics",
+      "source": "Bing",
+      "confidence": "lead",
+      "evidence": "the company is named on the page",
+      "details": {
+        "query": "\"Halvard Logistics\" site:linkedin.com/company",
+        "kind": "company linkedin",
+        "snippet": "Halvard Logistics | 1,204 followers on LinkedIn. Freight forwarding, customs and warehousing from Bergen. 51-200 employees.",
+        "engine": "Bing"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "mention",
+      "title": "Senior Backend Developer (Kafka, Go) at Halvard Logistics",
+      "value": "https://jobs.example/halvard-logistics/senior-backend",
+      "source": "Bing",
+      "confidence": "lead",
+      "evidence": "the company is named on the page",
+      "details": {
+        "query": "\"Halvard Logistics\"",
+        "kind": "company",
+        "snippet": "You will work on our Go services on Kubernetes (GKE), Kafka, PostgreSQL, and our Jira-driven delivery process...",
+        "engine": "Bing"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "mention",
+      "title": "halvardlogistics.example on a list of WordPress sites with outdated Elementor",
+      "value": "https://wpscan-digest.example/elementor-3-16",
+      "source": "Bing",
+      "confidence": "lead",
+      "evidence": "the domain is mentioned on another site",
+      "details": {
+        "query": "\"halvardlogistics.example\" -site:halvardlogistics.example",
+        "kind": "domain",
+        "snippet": "...halvardlogistics.example, hansa-shipping.example, ...",
+        "engine": "Bing"
+      },
+      "pivots": [],
+      "round": 0
+    }
+  ],
+  "errors": [],
+  "blocked": {}
+}

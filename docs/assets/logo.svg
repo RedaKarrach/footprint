@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="footprint logo: a footprint lit from above, with a trail of dots behind it">
+  <defs>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- plate -->
+  <rect width="256" height="256" rx="56" fill="#0a0908"/>
+
+  <!-- the footprint: sole and heel, lit amber -->
+  <g fill="#f5b841" filter="url(#glow)">
+    <path d="M120 60 C150 52 176 74 176 110 C176 134 162 146 158 166 C156 178 150 184 140 184 C122 184 110 164 108 140 C106 110 98 66 120 60 Z"/>
+    <ellipse cx="128" cy="206" rx="22" ry="14"/>
+    <!-- toes -->
+    <circle cx="100" cy="52" r="10"/>
+    <circle cx="124" cy="36" r="9"/>
+    <circle cx="146" cy="30" r="8"/>
+    <circle cx="166" cy="38" r="7"/>
+    <circle cx="182" cy="54" r="6"/>
+  </g>
+
+  <!-- the trail: where it came from -->
+  <g fill="#8a6a1f">
+    <circle cx="44" cy="226" r="7"/>
+    <circle cx="66" cy="196" r="6"/>
+    <circle cx="48" cy="160" r="5"/>
+    <circle cx="70" cy="126" r="4"/>
+  </g>
+</svg>

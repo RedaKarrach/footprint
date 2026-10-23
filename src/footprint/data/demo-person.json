@@ -1,0 +1,1400 @@
+{
+  "footprint": "0.1.0",
+  "target": {
+    "name": "Imogen Thackwray",
+    "phone": "+44 20 7946 0958",
+    "emails": [],
+    "usernames": [
+      "imogen_tk"
+    ],
+    "company": null,
+    "domains": [],
+    "ips": [],
+    "country": null,
+    "location": "London",
+    "urls": [],
+    "pivots": {
+      "usernames": [
+        "imogenthackwray",
+        "imogen_tk"
+      ],
+      "emails": [
+        "imogen.thackwray@example.com",
+        "imogen@thackwray.example"
+      ],
+      "urls": [
+        "https://imogenthackwray.example"
+      ],
+      "ips": []
+    }
+  },
+  "started": "2026-10-24T10:12:03+00:00",
+  "finished": "2026-10-24T10:12:41+00:00",
+  "modules": [
+    "phone",
+    "dorks",
+    "usernames",
+    "gravatar",
+    "breaches",
+    "github",
+    "keybase",
+    "bluesky",
+    "wikidata",
+    "orcid",
+    "stackexchange",
+    "search",
+    "domains"
+  ],
+  "checks": 611,
+  "summary": {
+    "phone": {
+      "confirmed": 5,
+      "strong": 0,
+      "lead": 0,
+      "info": 1
+    },
+    "identity": {
+      "confirmed": 0,
+      "strong": 1,
+      "lead": 1,
+      "info": 0
+    },
+    "company": {
+      "confirmed": 0,
+      "strong": 0,
+      "lead": 0,
+      "info": 0
+    },
+    "profile": {
+      "confirmed": 3,
+      "strong": 6,
+      "lead": 17,
+      "info": 0
+    },
+    "email": {
+      "confirmed": 0,
+      "strong": 3,
+      "lead": 1,
+      "info": 0
+    },
+    "breach": {
+      "confirmed": 0,
+      "strong": 3,
+      "lead": 0,
+      "info": 0
+    },
+    "domain": {
+      "confirmed": 0,
+      "strong": 1,
+      "lead": 0,
+      "info": 1
+    },
+    "dns": {
+      "confirmed": 0,
+      "strong": 0,
+      "lead": 0,
+      "info": 0
+    },
+    "subdomain": {
+      "confirmed": 0,
+      "strong": 0,
+      "lead": 0,
+      "info": 0
+    },
+    "website": {
+      "confirmed": 0,
+      "strong": 0,
+      "lead": 0,
+      "info": 0
+    },
+    "host": {
+      "confirmed": 0,
+      "strong": 0,
+      "lead": 0,
+      "info": 0
+    },
+    "mention": {
+      "confirmed": 0,
+      "strong": 1,
+      "lead": 4,
+      "info": 0
+    },
+    "dork": {
+      "confirmed": 0,
+      "strong": 0,
+      "lead": 0,
+      "info": 28
+    }
+  },
+  "findings": [
+    {
+      "category": "phone",
+      "title": "Number",
+      "value": "+442079460958",
+      "source": "phone",
+      "confidence": "confirmed",
+      "evidence": "valid fixed line number in United Kingdom",
+      "details": {
+        "valid": true,
+        "country": "United Kingdom",
+        "region": "GB",
+        "area": "London",
+        "carrier": "",
+        "line_type": "fixed line",
+        "timezones": [
+          "Europe/London"
+        ],
+        "formats": {
+          "e164": "+442079460958",
+          "international": "+44 20 7946 0958",
+          "national": "020 7946 0958",
+          "digits": "442079460958",
+          "national_digits": "02079460958",
+          "rfc3966": "tel:+44-20-7946-0958",
+          "international_dashed": "+44-20-7946-0958",
+          "national_dashed": "020-7946-0958"
+        },
+        "search_variants": [
+          "+44 20 7946 0958",
+          "020 7946 0958",
+          "+442079460958",
+          "+44-20-7946-0958",
+          "020-7946-0958",
+          "442079460958"
+        ]
+      },
+      "pivots": [
+        {
+          "kind": "location",
+          "value": "London",
+          "confidence": "strong"
+        }
+      ],
+      "round": 0
+    },
+    {
+      "category": "phone",
+      "title": "Country",
+      "value": "United Kingdom (GB)",
+      "source": "phone",
+      "confidence": "confirmed",
+      "evidence": "from the country code",
+      "details": {},
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "phone",
+      "title": "Line type",
+      "value": "fixed line",
+      "source": "phone",
+      "confidence": "confirmed",
+      "evidence": "from the number range",
+      "details": {},
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "phone",
+      "title": "Area",
+      "value": "London",
+      "source": "phone",
+      "confidence": "confirmed",
+      "evidence": "from the number prefix; mobile prefixes give a country, landlines a city",
+      "details": {},
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "phone",
+      "title": "Time zone",
+      "value": "Europe/London",
+      "source": "phone",
+      "confidence": "confirmed",
+      "evidence": "where the number is from, not necessarily where the phone is",
+      "details": {},
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "phone",
+      "title": "Formats",
+      "value": "+44 20 7946 0958 | 020 7946 0958 | +442079460958 | +44-20-7946-0958 | 020-7946-0958 | 442079460958",
+      "source": "phone",
+      "confidence": "info",
+      "evidence": "the spellings footprint searches for; try them in any search box",
+      "details": {},
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "everything with the exact name",
+      "value": "\"Imogen Thackwray\"",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22Imogen+Thackwray%22",
+        "bing": "https://www.bing.com/search?q=%22Imogen+Thackwray%22",
+        "ddg": "https://duckduckgo.com/?q=%22Imogen+Thackwray%22"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "LinkedIn profile",
+      "value": "\"Imogen Thackwray\" site:linkedin.com/in",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22Imogen+Thackwray%22+site%3Alinkedin.com%2Fin",
+        "bing": "https://www.bing.com/search?q=%22Imogen+Thackwray%22+site%3Alinkedin.com%2Fin",
+        "ddg": "https://duckduckgo.com/?q=%22Imogen+Thackwray%22+site%3Alinkedin.com%2Fin"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "Facebook",
+      "value": "\"Imogen Thackwray\" site:facebook.com",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22Imogen+Thackwray%22+site%3Afacebook.com",
+        "bing": "https://www.bing.com/search?q=%22Imogen+Thackwray%22+site%3Afacebook.com",
+        "ddg": "https://duckduckgo.com/?q=%22Imogen+Thackwray%22+site%3Afacebook.com"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "Instagram",
+      "value": "\"Imogen Thackwray\" site:instagram.com",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22Imogen+Thackwray%22+site%3Ainstagram.com",
+        "bing": "https://www.bing.com/search?q=%22Imogen+Thackwray%22+site%3Ainstagram.com",
+        "ddg": "https://duckduckgo.com/?q=%22Imogen+Thackwray%22+site%3Ainstagram.com"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "X / Twitter",
+      "value": "\"Imogen Thackwray\" (site:x.com OR site:twitter.com)",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22Imogen+Thackwray%22+%28site%3Ax.com+OR+site%3Atwitter.com%29",
+        "bing": "https://www.bing.com/search?q=%22Imogen+Thackwray%22+%28site%3Ax.com+OR+site%3Atwitter.com%29",
+        "ddg": "https://duckduckgo.com/?q=%22Imogen+Thackwray%22+%28site%3Ax.com+OR+site%3Atwitter.com%29"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "TikTok",
+      "value": "\"Imogen Thackwray\" site:tiktok.com",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22Imogen+Thackwray%22+site%3Atiktok.com",
+        "bing": "https://www.bing.com/search?q=%22Imogen+Thackwray%22+site%3Atiktok.com",
+        "ddg": "https://duckduckgo.com/?q=%22Imogen+Thackwray%22+site%3Atiktok.com"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "YouTube",
+      "value": "\"Imogen Thackwray\" site:youtube.com",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22Imogen+Thackwray%22+site%3Ayoutube.com",
+        "bing": "https://www.bing.com/search?q=%22Imogen+Thackwray%22+site%3Ayoutube.com",
+        "ddg": "https://duckduckgo.com/?q=%22Imogen+Thackwray%22+site%3Ayoutube.com"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "documents that mention the name",
+      "value": "\"Imogen Thackwray\" (filetype:pdf OR filetype:doc OR filetype:docx)",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22Imogen+Thackwray%22+%28filetype%3Apdf+OR+filetype%3Adoc+OR+filetype%3Adocx%29",
+        "bing": "https://www.bing.com/search?q=%22Imogen+Thackwray%22+%28filetype%3Apdf+OR+filetype%3Adoc+OR+filetype%3Adocx%29",
+        "ddg": "https://duckduckgo.com/?q=%22Imogen+Thackwray%22+%28filetype%3Apdf+OR+filetype%3Adoc+OR+filetype%3Adocx%29"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "spreadsheets and lists",
+      "value": "\"Imogen Thackwray\" (filetype:xls OR filetype:xlsx OR filetype:csv)",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22Imogen+Thackwray%22+%28filetype%3Axls+OR+filetype%3Axlsx+OR+filetype%3Acsv%29",
+        "bing": "https://www.bing.com/search?q=%22Imogen+Thackwray%22+%28filetype%3Axls+OR+filetype%3Axlsx+OR+filetype%3Acsv%29",
+        "ddg": "https://duckduckgo.com/?q=%22Imogen+Thackwray%22+%28filetype%3Axls+OR+filetype%3Axlsx+OR+filetype%3Acsv%29"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "a CV or resume",
+      "value": "\"Imogen Thackwray\" (\"curriculum vitae\" OR resume OR CV)",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22Imogen+Thackwray%22+%28%22curriculum+vitae%22+OR+resume+OR+CV%29",
+        "bing": "https://www.bing.com/search?q=%22Imogen+Thackwray%22+%28%22curriculum+vitae%22+OR+resume+OR+CV%29",
+        "ddg": "https://duckduckgo.com/?q=%22Imogen+Thackwray%22+%28%22curriculum+vitae%22+OR+resume+OR+CV%29"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "an email address next to the name",
+      "value": "\"Imogen Thackwray\" (\"@gmail.com\" OR \"@outlook.com\" OR \"@hotmail.com\" OR \"@yahoo.com\" OR email)",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22Imogen+Thackwray%22+%28%22%40gmail.com%22+OR+%22%40outlook.com%22+OR+%22%40hotmail.com%22+OR+%22%40yahoo.com%22+OR+email%29",
+        "bing": "https://www.bing.com/search?q=%22Imogen+Thackwray%22+%28%22%40gmail.com%22+OR+%22%40outlook.com%22+OR+%22%40hotmail.com%22+OR+%22%40yahoo.com%22+OR+email%29",
+        "ddg": "https://duckduckgo.com/?q=%22Imogen+Thackwray%22+%28%22%40gmail.com%22+OR+%22%40outlook.com%22+OR+%22%40hotmail.com%22+OR+%22%40yahoo.com%22+OR+email%29"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "a phone number next to the name",
+      "value": "\"Imogen Thackwray\" (phone OR tel OR mobile OR \"+\")",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22Imogen+Thackwray%22+%28phone+OR+tel+OR+mobile+OR+%22%2B%22%29",
+        "bing": "https://www.bing.com/search?q=%22Imogen+Thackwray%22+%28phone+OR+tel+OR+mobile+OR+%22%2B%22%29",
+        "ddg": "https://duckduckgo.com/?q=%22Imogen+Thackwray%22+%28phone+OR+tel+OR+mobile+OR+%22%2B%22%29"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "a home or work address",
+      "value": "\"Imogen Thackwray\" (address OR street OR avenue)",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22Imogen+Thackwray%22+%28address+OR+street+OR+avenue%29",
+        "bing": "https://www.bing.com/search?q=%22Imogen+Thackwray%22+%28address+OR+street+OR+avenue%29",
+        "ddg": "https://duckduckgo.com/?q=%22Imogen+Thackwray%22+%28address+OR+street+OR+avenue%29"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "paste sites and leaks",
+      "value": "\"Imogen Thackwray\" (site:pastebin.com OR site:ghostbin.com OR site:throwbin.io)",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22Imogen+Thackwray%22+%28site%3Apastebin.com+OR+site%3Aghostbin.com+OR+site%3Athrowbin.io%29",
+        "bing": "https://www.bing.com/search?q=%22Imogen+Thackwray%22+%28site%3Apastebin.com+OR+site%3Aghostbin.com+OR+site%3Athrowbin.io%29",
+        "ddg": "https://duckduckgo.com/?q=%22Imogen+Thackwray%22+%28site%3Apastebin.com+OR+site%3Aghostbin.com+OR+site%3Athrowbin.io%29"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "news and press",
+      "value": "\"Imogen Thackwray\" (site:news.google.com OR intitle:news)",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22Imogen+Thackwray%22+%28site%3Anews.google.com+OR+intitle%3Anews%29",
+        "bing": "https://www.bing.com/search?q=%22Imogen+Thackwray%22+%28site%3Anews.google.com+OR+intitle%3Anews%29",
+        "ddg": "https://duckduckgo.com/?q=%22Imogen+Thackwray%22+%28site%3Anews.google.com+OR+intitle%3Anews%29"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "photos",
+      "value": "\"Imogen Thackwray\" (site:flickr.com OR site:imgur.com OR site:pinterest.com)",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22Imogen+Thackwray%22+%28site%3Aflickr.com+OR+site%3Aimgur.com+OR+site%3Apinterest.com%29",
+        "bing": "https://www.bing.com/search?q=%22Imogen+Thackwray%22+%28site%3Aflickr.com+OR+site%3Aimgur.com+OR+site%3Apinterest.com%29",
+        "ddg": "https://duckduckgo.com/?q=%22Imogen+Thackwray%22+%28site%3Aflickr.com+OR+site%3Aimgur.com+OR+site%3Apinterest.com%29"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "name with the place",
+      "value": "\"Imogen Thackwray\" \"London\"",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22Imogen+Thackwray%22+%22London%22",
+        "bing": "https://www.bing.com/search?q=%22Imogen+Thackwray%22+%22London%22",
+        "ddg": "https://duckduckgo.com/?q=%22Imogen+Thackwray%22+%22London%22"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "the number, written this way",
+      "value": "\"+44 20 7946 0958\"",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22%2B44+20+7946+0958%22",
+        "bing": "https://www.bing.com/search?q=%22%2B44+20+7946+0958%22",
+        "ddg": "https://duckduckgo.com/?q=%22%2B44+20+7946+0958%22"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "the number, written this way",
+      "value": "\"020 7946 0958\"",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22020+7946+0958%22",
+        "bing": "https://www.bing.com/search?q=%22020+7946+0958%22",
+        "ddg": "https://duckduckgo.com/?q=%22020+7946+0958%22"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "the number, written this way",
+      "value": "\"+442079460958\"",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22%2B442079460958%22",
+        "bing": "https://www.bing.com/search?q=%22%2B442079460958%22",
+        "ddg": "https://duckduckgo.com/?q=%22%2B442079460958%22"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "the number, written this way",
+      "value": "\"+44-20-7946-0958\"",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22%2B44-20-7946-0958%22",
+        "bing": "https://www.bing.com/search?q=%22%2B44-20-7946-0958%22",
+        "ddg": "https://duckduckgo.com/?q=%22%2B44-20-7946-0958%22"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "the number, written this way",
+      "value": "\"020-7946-0958\"",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22020-7946-0958%22",
+        "bing": "https://www.bing.com/search?q=%22020-7946-0958%22",
+        "ddg": "https://duckduckgo.com/?q=%22020-7946-0958%22"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "the number, written this way",
+      "value": "\"442079460958\"",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22442079460958%22",
+        "bing": "https://www.bing.com/search?q=%22442079460958%22",
+        "ddg": "https://duckduckgo.com/?q=%22442079460958%22"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "the number on social sites",
+      "value": "\"+44 20 7946 0958\" (site:facebook.com OR site:linkedin.com OR site:instagram.com)",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22%2B44+20+7946+0958%22+%28site%3Afacebook.com+OR+site%3Alinkedin.com+OR+site%3Ainstagram.com%29",
+        "bing": "https://www.bing.com/search?q=%22%2B44+20+7946+0958%22+%28site%3Afacebook.com+OR+site%3Alinkedin.com+OR+site%3Ainstagram.com%29",
+        "ddg": "https://duckduckgo.com/?q=%22%2B44+20+7946+0958%22+%28site%3Afacebook.com+OR+site%3Alinkedin.com+OR+site%3Ainstagram.com%29"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "the number in classified ads",
+      "value": "\"+44 20 7946 0958\" (site:craigslist.org OR site:leboncoin.fr OR site:avito.ma OR site:olx.com OR site:marktplaats.nl)",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22%2B44+20+7946+0958%22+%28site%3Acraigslist.org+OR+site%3Aleboncoin.fr+OR+site%3Aavito.ma+OR+site%3Aolx.com+OR+site%3Amarktplaats.nl%29",
+        "bing": "https://www.bing.com/search?q=%22%2B44+20+7946+0958%22+%28site%3Acraigslist.org+OR+site%3Aleboncoin.fr+OR+site%3Aavito.ma+OR+site%3Aolx.com+OR+site%3Amarktplaats.nl%29",
+        "ddg": "https://duckduckgo.com/?q=%22%2B44+20+7946+0958%22+%28site%3Acraigslist.org+OR+site%3Aleboncoin.fr+OR+site%3Aavito.ma+OR+site%3Aolx.com+OR+site%3Amarktplaats.nl%29"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "the number in business listings",
+      "value": "\"+44 20 7946 0958\" (site:yelp.com OR site:yellowpages.com OR site:pagesjaunes.fr OR site:google.com/maps)",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22%2B44+20+7946+0958%22+%28site%3Ayelp.com+OR+site%3Ayellowpages.com+OR+site%3Apagesjaunes.fr+OR+site%3Agoogle.com%2Fmaps%29",
+        "bing": "https://www.bing.com/search?q=%22%2B44+20+7946+0958%22+%28site%3Ayelp.com+OR+site%3Ayellowpages.com+OR+site%3Apagesjaunes.fr+OR+site%3Agoogle.com%2Fmaps%29",
+        "ddg": "https://duckduckgo.com/?q=%22%2B44+20+7946+0958%22+%28site%3Ayelp.com+OR+site%3Ayellowpages.com+OR+site%3Apagesjaunes.fr+OR+site%3Agoogle.com%2Fmaps%29"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "the handle anywhere",
+      "value": "\"imogen_tk\"",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22imogen_tk%22",
+        "bing": "https://www.bing.com/search?q=%22imogen_tk%22",
+        "ddg": "https://duckduckgo.com/?q=%22imogen_tk%22"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "the handle on sites footprint cannot check",
+      "value": "\"imogen_tk\" (site:instagram.com OR site:x.com OR site:facebook.com OR site:linkedin.com OR site:threads.net)",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://www.google.com/search?q=%22imogen_tk%22+%28site%3Ainstagram.com+OR+site%3Ax.com+OR+site%3Afacebook.com+OR+site%3Alinkedin.com+OR+site%3Athreads.net%29",
+        "bing": "https://www.bing.com/search?q=%22imogen_tk%22+%28site%3Ainstagram.com+OR+site%3Ax.com+OR+site%3Afacebook.com+OR+site%3Alinkedin.com+OR+site%3Athreads.net%29",
+        "ddg": "https://duckduckgo.com/?q=%22imogen_tk%22+%28site%3Ainstagram.com+OR+site%3Ax.com+OR+site%3Afacebook.com+OR+site%3Alinkedin.com+OR+site%3Athreads.net%29"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "identity",
+      "title": "Keybase",
+      "value": "https://keybase.io/imogentk",
+      "source": "Keybase",
+      "confidence": "strong",
+      "evidence": "full name matches / Imogen Thackwray / proofs: twitter:imogen_tk, github:imogenthackwray, web:imogenthackwray.example",
+      "details": {
+        "username": "imogentk",
+        "display_name": "Imogen Thackwray",
+        "location": "London",
+        "bio": "",
+        "proofs": [
+          {
+            "service": "twitter",
+            "handle": "imogen_tk"
+          },
+          {
+            "service": "github",
+            "handle": "imogenthackwray"
+          },
+          {
+            "service": "web",
+            "handle": "imogenthackwray.example"
+          }
+        ],
+        "category": "identity"
+      },
+      "pivots": [
+        {
+          "kind": "username",
+          "value": "imogenthackwray",
+          "confidence": "strong"
+        },
+        {
+          "kind": "url",
+          "value": "https://imogenthackwray.example",
+          "confidence": "strong"
+        }
+      ],
+      "round": 0
+    },
+    {
+      "category": "identity",
+      "title": "ORCID researcher",
+      "value": "https://orcid.org/0000-0002-1825-0097",
+      "source": "ORCID",
+      "confidence": "lead",
+      "evidence": "name matches; could be a namesake / Imogen Thackwray / University of Leeds",
+      "details": {
+        "id": "0000-0002-1825-0097",
+        "display_name": "Imogen Thackwray",
+        "institutions": [
+          "University of Leeds"
+        ],
+        "emails": [],
+        "other_names": []
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "GitHub",
+      "value": "https://github.com/imogenthackwray",
+      "source": "GitHub",
+      "confidence": "strong",
+      "evidence": "profile name matches / Imogen Thackwray",
+      "details": {
+        "username": "imogenthackwray",
+        "display_name": "Imogen Thackwray",
+        "bio": "illustrator who codes a bit. plants, zines, p5.js",
+        "location": "London, UK",
+        "company": "",
+        "website": "https://imogenthackwray.example",
+        "email": "",
+        "twitter": "imogen_tk",
+        "public_repos": 14,
+        "created": "2017-02-11",
+        "category": "dev"
+      },
+      "pivots": [
+        {
+          "kind": "username",
+          "value": "imogen_tk",
+          "confidence": "strong"
+        },
+        {
+          "kind": "url",
+          "value": "https://imogenthackwray.example",
+          "confidence": "strong"
+        },
+        {
+          "kind": "location",
+          "value": "London, UK",
+          "confidence": "strong"
+        }
+      ],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "Mastodon",
+      "value": "https://mastodon.social/@imogen_tk",
+      "source": "Mastodon",
+      "confidence": "confirmed",
+      "evidence": "handle you gave / Imogen Thackwray",
+      "details": {
+        "username": "imogen_tk",
+        "display_name": "Imogen Thackwray",
+        "bio": "drawing things. she/her. London.",
+        "website": "https://imogenthackwray.example",
+        "category": "social"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "Bluesky",
+      "value": "https://bsky.app/profile/imogentk.bsky.social",
+      "source": "Bluesky",
+      "confidence": "strong",
+      "evidence": "display name matches / Imogen Thackwray",
+      "details": {
+        "username": "imogentk.bsky.social",
+        "display_name": "Imogen Thackwray",
+        "bio": "illustration, zines, the occasional plant",
+        "category": "social"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "Dev.to",
+      "value": "https://dev.to/imogenthackwray",
+      "source": "Dev.to",
+      "confidence": "strong",
+      "evidence": "page shows the full name / Imogen Thackwray",
+      "details": {
+        "username": "imogenthackwray",
+        "display_name": "Imogen Thackwray",
+        "location": "London",
+        "github": "imogenthackwray",
+        "category": "dev"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "Pinterest",
+      "value": "https://www.pinterest.com/imogenthackwray/",
+      "source": "Pinterest",
+      "confidence": "strong",
+      "evidence": "page shows the full name / Imogen Thackwray (imogenthackwray) - Profile | Pinterest",
+      "details": {
+        "username": "imogenthackwray",
+        "display_name": "Imogen Thackwray (imogenthackwray) - Profile | Pinterest",
+        "category": "social"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "Keybase",
+      "value": "https://keybase.io/imogentk",
+      "source": "Keybase",
+      "confidence": "strong",
+      "evidence": "page shows the full name / imogentk (Imogen Thackwray) | Keybase",
+      "details": {
+        "username": "imogentk",
+        "display_name": "imogentk (Imogen Thackwray) | Keybase",
+        "category": "identity"
+      },
+      "pivots": [],
+      "round": 1
+    },
+    {
+      "category": "profile",
+      "title": "Codeberg",
+      "value": "https://codeberg.org/imogen_tk",
+      "source": "Codeberg",
+      "confidence": "strong",
+      "evidence": "page shows the full name / Imogen Thackwray",
+      "details": {
+        "username": "imogen_tk",
+        "display_name": "Imogen Thackwray",
+        "website": "https://imogenthackwray.example",
+        "category": "dev"
+      },
+      "pivots": [],
+      "round": 1
+    },
+    {
+      "category": "profile",
+      "title": "Lichess",
+      "value": "https://lichess.org/@/imogen_tk",
+      "source": "Lichess",
+      "confidence": "confirmed",
+      "evidence": "handle you gave",
+      "details": {
+        "username": "imogen_tk",
+        "display_name": "",
+        "category": "gaming"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "Duolingo",
+      "value": "https://www.duolingo.com/profile/imogen_tk",
+      "source": "Duolingo",
+      "confidence": "confirmed",
+      "evidence": "handle you gave / Imogen",
+      "details": {
+        "username": "imogen_tk",
+        "display_name": "Imogen",
+        "category": "other"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "Steam",
+      "value": "https://steamcommunity.com/id/ithackwray",
+      "source": "Steam",
+      "confidence": "lead",
+      "evidence": "handle exists; name not seen on the page",
+      "details": {
+        "username": "ithackwray",
+        "display_name": "",
+        "category": "x"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "Chess.com",
+      "value": "https://www.chess.com/member/ithackwray",
+      "source": "Chess.com",
+      "confidence": "lead",
+      "evidence": "handle exists; name not seen on the page",
+      "details": {
+        "username": "ithackwray",
+        "display_name": "",
+        "category": "x"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "SoundCloud",
+      "value": "https://soundcloud.com/ithackwray",
+      "source": "SoundCloud",
+      "confidence": "lead",
+      "evidence": "handle exists; name not seen on the page",
+      "details": {
+        "username": "ithackwray",
+        "display_name": "",
+        "category": "x"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "YouTube",
+      "value": "https://www.youtube.com/@ithackwray",
+      "source": "YouTube",
+      "confidence": "lead",
+      "evidence": "handle exists; name not seen on the page",
+      "details": {
+        "username": "ithackwray",
+        "display_name": "",
+        "category": "x"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "Pinterest",
+      "value": "https://www.pinterest.com/imogen.thackwray/",
+      "source": "Pinterest",
+      "confidence": "lead",
+      "evidence": "handle exists; name not seen on the page",
+      "details": {
+        "username": "imogen.thackwray",
+        "display_name": "",
+        "category": "x"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "Flickr",
+      "value": "https://www.flickr.com/people/imogen.thackwray/",
+      "source": "Flickr",
+      "confidence": "lead",
+      "evidence": "handle exists; name not seen on the page",
+      "details": {
+        "username": "imogen.thackwray",
+        "display_name": "",
+        "category": "x"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "Flipboard",
+      "value": "https://flipboard.com/@thackwrayimogen",
+      "source": "Flipboard",
+      "confidence": "lead",
+      "evidence": "handle exists; name not seen on the page",
+      "details": {
+        "username": "thackwrayimogen",
+        "display_name": "",
+        "category": "x"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "Scratch",
+      "value": "https://scratch.mit.edu/users/imogen_thackwray/",
+      "source": "Scratch",
+      "confidence": "lead",
+      "evidence": "handle exists; name not seen on the page",
+      "details": {
+        "username": "imogen_thackwray",
+        "display_name": "",
+        "category": "x"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "Minecraft",
+      "value": "https://namemc.com/profile/imogen_thackwray",
+      "source": "Minecraft",
+      "confidence": "lead",
+      "evidence": "handle exists; name not seen on the page",
+      "details": {
+        "username": "imogen_thackwray",
+        "display_name": "",
+        "category": "x"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "Hacker News",
+      "value": "https://news.ycombinator.com/user?id=imogen_thackwray",
+      "source": "Hacker News",
+      "confidence": "lead",
+      "evidence": "handle exists; name not seen on the page",
+      "details": {
+        "username": "imogen_thackwray",
+        "display_name": "",
+        "category": "x"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "Wattpad",
+      "value": "https://www.wattpad.com/user/imogenthackwray",
+      "source": "Wattpad",
+      "confidence": "lead",
+      "evidence": "handle exists; name not seen on the page",
+      "details": {
+        "username": "imogenthackwray",
+        "display_name": "",
+        "category": "x"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "Genius",
+      "value": "https://genius.com/imogenthackwray",
+      "source": "Genius",
+      "confidence": "lead",
+      "evidence": "handle exists; name not seen on the page",
+      "details": {
+        "username": "imogenthackwray",
+        "display_name": "",
+        "category": "x"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "Snapchat",
+      "value": "https://www.snapchat.com/add/imogenthackwray",
+      "source": "Snapchat",
+      "confidence": "lead",
+      "evidence": "handle exists; name not seen on the page",
+      "details": {
+        "username": "imogenthackwray",
+        "display_name": "",
+        "category": "x"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "Telegram",
+      "value": "https://t.me/imogenthackwray",
+      "source": "Telegram",
+      "confidence": "lead",
+      "evidence": "handle exists; name not seen on the page",
+      "details": {
+        "username": "imogenthackwray",
+        "display_name": "",
+        "category": "x"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "Medium",
+      "value": "https://medium.com/@imogenthackwray",
+      "source": "Medium",
+      "confidence": "lead",
+      "evidence": "handle exists; name not seen on the page",
+      "details": {
+        "username": "imogenthackwray",
+        "display_name": "",
+        "category": "x"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "Bitbucket",
+      "value": "https://bitbucket.org/imogen-thackwray/",
+      "source": "Bitbucket",
+      "confidence": "lead",
+      "evidence": "handle exists; name not seen on the page",
+      "details": {
+        "username": "imogen-thackwray",
+        "display_name": "",
+        "category": "x"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "SoundCloud",
+      "value": "https://soundcloud.com/imogen-thackwray",
+      "source": "SoundCloud",
+      "confidence": "lead",
+      "evidence": "handle exists; name not seen on the page",
+      "details": {
+        "username": "imogen-thackwray",
+        "display_name": "",
+        "category": "x"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "email",
+      "title": "Gravatar profile",
+      "value": "imogen.thackwray@example.com",
+      "source": "Gravatar",
+      "confidence": "strong",
+      "evidence": "profile shows the full name / Imogen Thackwray",
+      "details": {
+        "email": "imogen.thackwray@example.com",
+        "display_name": "Imogen Thackwray",
+        "username": "imogentk",
+        "location": "London",
+        "about": "illustrator",
+        "accounts": [
+          {
+            "service": "github",
+            "url": "https://github.com/imogenthackwray",
+            "username": "imogenthackwray"
+          }
+        ],
+        "urls": [
+          "https://imogenthackwray.example"
+        ]
+      },
+      "pivots": [
+        {
+          "kind": "email",
+          "value": "imogen.thackwray@example.com",
+          "confidence": "strong"
+        },
+        {
+          "kind": "username",
+          "value": "imogenthackwray",
+          "confidence": "strong"
+        }
+      ],
+      "round": 0
+    },
+    {
+      "category": "email",
+      "title": "Email in public commits",
+      "value": "imogen@thackwray.example",
+      "source": "GitHub",
+      "confidence": "strong",
+      "evidence": "commit author 'Imogen Thackwray' on github.com/imogenthackwray",
+      "details": {
+        "email": "imogen@thackwray.example",
+        "username": "imogenthackwray",
+        "author": "Imogen Thackwray"
+      },
+      "pivots": [
+        {
+          "kind": "email",
+          "value": "imogen@thackwray.example",
+          "confidence": "strong"
+        }
+      ],
+      "round": 0
+    },
+    {
+      "category": "email",
+      "title": "Gravatar avatar",
+      "value": "imogenthackwray@example.com",
+      "source": "Gravatar",
+      "confidence": "lead",
+      "evidence": "the address is registered at Gravatar/WordPress.com (no public profile)",
+      "details": {
+        "email": "imogenthackwray@example.com"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "email",
+      "title": "In data breaches",
+      "value": "imogen.thackwray@example.com",
+      "source": "breaches",
+      "confidence": "strong",
+      "evidence": "3 breach(es): Canva, Dropbox, LinkedIn",
+      "details": {
+        "email": "imogen.thackwray@example.com",
+        "breaches": [
+          "Canva",
+          "Dropbox",
+          "LinkedIn"
+        ]
+      },
+      "pivots": [],
+      "round": 1
+    },
+    {
+      "category": "breach",
+      "title": "Canva",
+      "value": "imogen.thackwray@example.com in Canva",
+      "source": "XposedOrNot",
+      "confidence": "strong",
+      "evidence": "In May 2019, the graphic design tool Canva suffered a data breach that affected 137 million users.",
+      "details": {
+        "email": "imogen.thackwray@example.com",
+        "breach": "Canva",
+        "domain": "canva.com",
+        "date": "2019-05",
+        "data": "Emails;Names;Passwords;Usernames;Locations",
+        "industry": "Design"
+      },
+      "pivots": [],
+      "round": 1
+    },
+    {
+      "category": "breach",
+      "title": "LinkedIn",
+      "value": "imogen.thackwray@example.com in LinkedIn",
+      "source": "XposedOrNot",
+      "confidence": "strong",
+      "evidence": "In 2012, LinkedIn's hashed passwords and emails were taken; the full set surfaced in 2016.",
+      "details": {
+        "email": "imogen.thackwray@example.com",
+        "breach": "LinkedIn",
+        "domain": "linkedin.com",
+        "date": "2012-05",
+        "data": "Emails;Passwords"
+      },
+      "pivots": [],
+      "round": 1
+    },
+    {
+      "category": "breach",
+      "title": "Dropbox",
+      "value": "imogen.thackwray@example.com in Dropbox",
+      "source": "XposedOrNot",
+      "confidence": "strong",
+      "evidence": "In mid-2012, Dropbox suffered a breach which exposed the stored credentials of tens of millions of users.",
+      "details": {
+        "email": "imogen.thackwray@example.com",
+        "breach": "Dropbox",
+        "domain": "dropbox.com",
+        "date": "2012-07",
+        "data": "Emails;Passwords"
+      },
+      "pivots": [],
+      "round": 1
+    },
+    {
+      "category": "domain",
+      "title": "Personal site",
+      "value": "https://imogenthackwray.example/",
+      "source": "domains",
+      "confidence": "strong",
+      "evidence": "page shows the full name / Imogen Thackwray, illustrator in London",
+      "details": {
+        "host": "imogenthackwray.example",
+        "title": "Imogen Thackwray, illustrator in London",
+        "registered": "2019-03-02",
+        "registrar": "Namecheap, Inc."
+      },
+      "pivots": [
+        {
+          "kind": "url",
+          "value": "https://imogenthackwray.example/",
+          "confidence": "strong"
+        }
+      ],
+      "round": 0
+    },
+    {
+      "category": "domain",
+      "title": "Domain registered, parked",
+      "value": "imogen-thackwray.example",
+      "source": "domains",
+      "confidence": "info",
+      "evidence": "This domain may be for sale",
+      "details": {
+        "host": "imogen-thackwray.example"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "mention",
+      "title": "Imogen Thackwray, illustrator in London: commissions",
+      "value": "https://imogenthackwray.example/commissions",
+      "source": "Bing",
+      "confidence": "strong",
+      "evidence": "name and number on the same page",
+      "details": {
+        "query": "\"Imogen Thackwray\" \"+44 20 7946 0958\"",
+        "kind": "name+phone",
+        "snippet": "Commissions are open for autumn. Call or text +44 20 7946 0958, or email imogen.thackwray@example.com. Studio in Peckham, London.",
+        "engine": "Bing"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "mention",
+      "title": "Speakers: Zine Fest London 2025",
+      "value": "https://zinefest-london.example/speakers",
+      "source": "Bing",
+      "confidence": "lead",
+      "evidence": "the full name appears on the page",
+      "details": {
+        "query": "\"Imogen Thackwray\"",
+        "kind": "name",
+        "snippet": "Imogen Thackwray runs the risograph workshop on Saturday. She has self-published eleven zines since 2018.",
+        "engine": "Bing"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "mention",
+      "title": "Imogen Thackwray | LinkedIn",
+      "value": "https://uk.linkedin.com/in/imogen-thackwray-4a2b17",
+      "source": "Bing",
+      "confidence": "lead",
+      "evidence": "the full name appears on the page",
+      "details": {
+        "query": "\"Imogen Thackwray\" site:linkedin.com",
+        "kind": "name linkedin",
+        "snippet": "Freelance illustrator. Previously junior designer at a small studio in Bristol. University of the Arts London.",
+        "engine": "Bing"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "mention",
+      "title": "Peckham studios open day: who is taking part",
+      "value": "https://peckham-studios.example/open-day-2024",
+      "source": "Bing",
+      "confidence": "lead",
+      "evidence": "the full name appears on the page",
+      "details": {
+        "query": "\"Imogen Thackwray\" \"London\"",
+        "kind": "name+place",
+        "snippet": "...unit 14: Imogen Thackwray (illustration, riso printing)...",
+        "engine": "Bing"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "mention",
+      "title": "Help: landlord keeps my deposit (Peckham, SE15)",
+      "value": "https://forum.example/t/landlord-deposit-se15/48213",
+      "source": "Bing",
+      "confidence": "lead",
+      "evidence": "the number appears on the page",
+      "details": {
+        "query": "\"020 7946 0958\"",
+        "kind": "phone",
+        "snippet": "...if anyone has been through this, text me on 020 7946 0958, I will not pick up unknown calls...",
+        "engine": "Bing"
+      },
+      "pivots": [],
+      "round": 0
+    }
+  ],
+  "errors": [
+    {
+      "source": "DuckDuckGo",
+      "url": "\"Imogen Thackwray\"",
+      "error": "engine refused the query (blocked or rate-limited); remaining queries skipped"
+    }
+  ],
+  "blocked": {
+    "GitHub": 2,
+    "ArtStation": 7
+  }
+}
