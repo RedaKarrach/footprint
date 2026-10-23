@@ -38,9 +38,11 @@
     "company",
     "dns",
     "registration",
+    "urlscan",
     "subdomains",
     "website",
     "hosts",
+    "code",
     "gravatar",
     "breaches"
   ],
@@ -82,6 +84,12 @@
       "lead": 0,
       "info": 0
     },
+    "code": {
+      "confirmed": 0,
+      "strong": 0,
+      "lead": 1,
+      "info": 0
+    },
     "domain": {
       "confirmed": 1,
       "strong": 0,
@@ -101,8 +109,8 @@
       "info": 0
     },
     "website": {
-      "confirmed": 6,
-      "strong": 0,
+      "confirmed": 7,
+      "strong": 1,
       "lead": 0,
       "info": 2
     },
@@ -122,7 +130,7 @@
       "confirmed": 0,
       "strong": 0,
       "lead": 0,
-      "info": 25
+      "info": 26
     }
   },
   "findings": [
@@ -174,14 +182,27 @@
     {
       "category": "dork",
       "title": "funding and ownership",
-      "value": "\"Halvard Logistics\" (site:crunchbase.com OR site:pitchbook.com OR site:opencorporates.com)",
+      "value": "\"Halvard Logistics\" (site:crunchbase.com OR site:pitchbook.com)",
       "source": "dorks",
       "confidence": "info",
       "evidence": "",
       "details": {
-        "google": "https://www.google.com/search?q=%22Halvard+Logistics%22+%28site%3Acrunchbase.com+OR+site%3Apitchbook.com+OR+site%3Aopencorporates.com%29",
-        "bing": "https://www.bing.com/search?q=%22Halvard+Logistics%22+%28site%3Acrunchbase.com+OR+site%3Apitchbook.com+OR+site%3Aopencorporates.com%29",
-        "ddg": "https://duckduckgo.com/?q=%22Halvard+Logistics%22+%28site%3Acrunchbase.com+OR+site%3Apitchbook.com+OR+site%3Aopencorporates.com%29"
+        "google": "https://www.google.com/search?q=%22Halvard+Logistics%22+%28site%3Acrunchbase.com+OR+site%3Apitchbook.com%29",
+        "bing": "https://www.bing.com/search?q=%22Halvard+Logistics%22+%28site%3Acrunchbase.com+OR+site%3Apitchbook.com%29",
+        "ddg": "https://duckduckgo.com/?q=%22Halvard+Logistics%22+%28site%3Acrunchbase.com+OR+site%3Apitchbook.com%29"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "dork",
+      "title": "company registrations",
+      "value": "https://opencorporates.com/companies?q=Halvard+Logistics",
+      "source": "dorks",
+      "confidence": "info",
+      "evidence": "",
+      "details": {
+        "google": "https://opencorporates.com/companies?q=Halvard+Logistics"
       },
       "pivots": [],
       "round": 0
@@ -889,6 +910,29 @@
     },
     {
       "category": "website",
+      "title": "Last public scan",
+      "value": "https://urlscan.io/search/#domain:halvardlogistics.example",
+      "source": "urlscan.io",
+      "confidence": "confirmed",
+      "evidence": "18 scans on urlscan; latest resolved to 203.0.113.40 (nginx, NO) on 2026-10-21",
+      "details": {
+        "domain": "halvardlogistics.example",
+        "scans": 18,
+        "ip": "203.0.113.40",
+        "server": "nginx",
+        "country": "NO"
+      },
+      "pivots": [
+        {
+          "kind": "ip",
+          "value": "203.0.113.40",
+          "confidence": "strong"
+        }
+      ],
+      "round": 0
+    },
+    {
+      "category": "website",
       "title": "Front page",
       "value": "https://halvardlogistics.example/",
       "source": "website",
@@ -898,6 +942,42 @@
         "domain": "halvardlogistics.example",
         "title": "Halvard Logistics: freight forwarding from Bergen to anywhere",
         "status": 200
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "website",
+      "title": "Archived files worth a look",
+      "value": "/wp-content/uploads/2021/tenders/pricing-2021.xlsx, /backup/site-2019.sql, /kundeportal/.env",
+      "source": "Wayback",
+      "confidence": "strong",
+      "evidence": "archived URLs that look like dumps, configs, backups or admin pages; open them through web.archive.org",
+      "details": {
+        "domain": "halvardlogistics.example",
+        "urls": [
+          "https://halvardlogistics.example/wp-content/uploads/2021/tenders/pricing-2021.xlsx",
+          "https://halvardlogistics.example/backup/site-2019.sql",
+          "https://halvardlogistics.example/kundeportal/.env"
+        ]
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "code",
+      "title": "Domain in public code",
+      "value": "halvardlogistics.example",
+      "source": "GitHub code",
+      "confidence": "lead",
+      "evidence": "23 file(s), e.g. halvard-logistics/customs-connector/config.example.yml",
+      "details": {
+        "term": "halvardlogistics.example",
+        "total": 23,
+        "repos": [
+          "halvard-logistics/customs-connector"
+        ],
+        "example": "https://github.com/halvard-logistics/customs-connector/blob/main/config.example.yml"
       },
       "pivots": [],
       "round": 0

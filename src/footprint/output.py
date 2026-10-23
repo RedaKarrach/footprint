@@ -32,6 +32,7 @@ NOUNS = {
     "email": ("email address", "email addresses"),
     "profile": ("profile", "profiles"),
     "domain": ("domain", "domains"),
+    "code": ("code hit", "code hits"),
 }
 
 
@@ -197,8 +198,39 @@ def dorks_table(fs: list[Finding]) -> Table:
     return t
 
 
+def picture_panel(result: Result) -> Panel | None:
+    from footprint.picture import picture
+
+    pic = picture(result)
+    if not pic:
+        return None
+    lines: list = []
+    if pic.headline:
+        lines.append(Text(pic.headline, style=f"bold {ACCENT}"))
+    for label, text in pic.lines:
+        row = Text()
+        row.append(f"{label}: ", style="dim")
+        style = "white"
+        if label == "worth closing":
+            style = "red"
+        row.append(text, style=style)
+        lines.append(row)
+    if pic.open_first:
+        lines.append(Text(""))
+        lines.append(Text("open first:", style="dim"))
+        for what, url in pic.open_first:
+            row = Text("  ")
+            row.append(f"{what}  ", style="bold")
+            row.append(url, style="cyan")
+            lines.append(row)
+    return Panel(Group(*lines), title="the picture", title_align="left", border_style="white", box=box.ROUNDED, padding=(0, 1))
+
+
 def render(console: Console, result: Result, show_all: bool = False, debug: bool = False) -> None:
     console.print(header(result))
+    pic = picture_panel(result)
+    if pic is not None:
+        console.print(pic)
     phone = result.by_category("phone")
     if phone:
         console.print(section("Phone number", kv_table(phone)))
@@ -224,6 +256,9 @@ def render(console: Console, result: Result, show_all: bool = False, debug: bool
     breaches = result.by_category("breach")
     if breaches:
         console.print(section(f"Breaches ({len(breaches)})", breaches_table(breaches)))
+    code = result.by_category("code")
+    if code:
+        console.print(section("In public code", generic_table(code, "Identifier")))
     domains = result.by_category("domain")
     if domains:
         console.print(section("Domains", generic_table(domains, "Domain")))

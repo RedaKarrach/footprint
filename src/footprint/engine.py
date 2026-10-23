@@ -13,7 +13,7 @@ from footprint import __version__
 from footprint.collectors import MODULE_NAMES, Context, load
 from footprint.findings import Confidence, Finding, Result
 from footprint.http import Http
-from footprint.target import Target
+from footprint.target import Target, parse_name
 
 Progress = Callable[[str, str, int, int], None]
 
@@ -52,6 +52,7 @@ def pivots_from(findings: list[Finding], target: Target) -> Target | None:
     emails: list[str] = []
     urls: list[str] = []
     ips: list[str] = []
+    found_name: str | None = None
     for f in findings:
         if f.confidence.rank < Confidence.STRONG.rank:
             continue
@@ -73,10 +74,12 @@ def pivots_from(findings: list[Finding], target: Target) -> Target | None:
             elif p.kind == "ip":
                 if v not in known_ips and v not in ips:
                     ips.append(v)
-    if not (users or emails or urls or ips):
+            elif p.kind == "name" and target.name is None and found_name is None and len(v.split()) >= 2:
+                found_name = v
+    if not (users or emails or urls or ips or found_name):
         return None
     return Target(
-        name=target.name,
+        name=parse_name(found_name) if found_name else target.name,
         emails=emails[:12],
         usernames=users[:12],
         urls=urls[:12],
@@ -88,7 +91,10 @@ def pivots_from(findings: list[Finding], target: Target) -> Target | None:
     )
 
 
-async def run_round(target: Target, names: list[str], ctx: Context, result: Result, progress: Progress | None) -> list[Finding]:
+FindingsSink = Callable[[str, list[Finding]], None]
+
+
+async def run_round(target: Target, names: list[str], ctx: Context, result: Result, progress: Progress | None, sink: FindingsSink | None = None) -> list[Finding]:
     mods = [load(n) for n in names if load(n).applies(target)]
     if target.pivot_round:
         mods = [m for m in mods if m.PIVOT]
@@ -102,6 +108,8 @@ async def run_round(target: Target, names: list[str], ctx: Context, result: Resu
             for f in out:
                 f.round = target.pivot_round
             found.extend(out)
+            if sink and out:
+                sink(mod.NAME, out)
             if progress:
                 progress("done", mod.NAME, len(out), 0)
         except Exception as e:  # noqa: BLE001 - keep the other collectors' results
@@ -113,20 +121,20 @@ async def run_round(target: Target, names: list[str], ctx: Context, result: Resu
     return found
 
 
-async def run(target: Target, opts: Options, progress: Progress | None = None, transport: httpx.AsyncBaseTransport | None = None) -> Result:
+async def run(target: Target, opts: Options, progress: Progress | None = None, transport: httpx.AsyncBaseTransport | None = None, sink: FindingsSink | None = None) -> Result:
     names = selected_modules(opts)
     http = Http(timeout=opts.timeout, concurrency=opts.concurrency, proxy=opts.proxy, transport=transport)
     ctx = Context(http=http, progress=progress, engines=opts.engines, breach_all=opts.breach_all)
     result = Result(target=target.to_dict(), modules=names, version=__version__)
     try:
-        first = await run_round(target, names, ctx, result, progress)
+        first = await run_round(target, names, ctx, result, progress, sink)
         result.add(first)
         if opts.pivot and not opts.offline:
             second = pivots_from(first, target)
             if second is not None:
                 if progress:
                     progress("pivot", "", len(second.usernames), len(second.emails) + len(second.urls))
-                result.add(await run_round(second, names, ctx, result, progress))
+                result.add(await run_round(second, names, ctx, result, progress, sink))
                 result.target["pivots"] = {"usernames": second.usernames, "emails": second.emails, "urls": second.urls, "ips": second.ips}
     finally:
         await http.close()

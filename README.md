@@ -27,15 +27,15 @@ on your company, or on someone who asked you to.
   is behind the name.
 - Someone is being harassed and you need to work out what the harasser could already know.
 
-## What it does
+## Two ways to run it
 
-Run it with nothing and it asks what you have:
+In the terminal, run it with nothing and it asks what you have:
 
 ```
   What do you have?
 
     1  a person          a name, and whatever else you know about them
-    2  a phone number
+    2  a phone number    with the country code first: +212 6 12 34 56 78
     3  an email address
     4  a handle          a username, from anywhere
     5  a domain          a website or a mail domain
@@ -43,7 +43,21 @@ Run it with nothing and it asks what you have:
     7  an IP address
 ```
 
-Or skip the menu:
+Or, if you would rather click than type, open the same thing in a browser:
+
+```bash
+footprint web
+```
+
+That starts a small server on your own machine and opens a page where you fill in a
+form and watch the findings arrive live. It is the same engine, the same sources,
+and nothing leaves your computer. It is for you, on your laptop, or on a box you
+control. It is not meant to be hosted as a public "look anyone up" site, and it
+will not pretend to be one.
+
+## What it does
+
+Or skip the menu on the command line:
 
 ```bash
 footprint person "Imogen Thackwray" -p "+44 20 7946 0958" -u imogen_tk
@@ -60,19 +74,26 @@ footprint find "Imogen Thackwray" -c "Halvard Logistics" -d halvardlogistics.exa
 For a person, it turns the name into the handles and addresses that person is likely to have
 chosen, checks each of them on 63 sites, and looks for the name on every page it finds. It
 reads Gravatar, Keybase, GitHub (including the email addresses people leave in public
-commits), Bluesky, Wikidata, ORCID and Stack Overflow by name. It checks confirmed addresses
-against breach databases. It reads the phone number for its country, area, carrier and line
-type without touching the network. It searches the web for the name, the number, and the two
-together, and keeps only the results that actually contain them.
+commits), Bluesky, Wikidata, ORCID, OpenAlex, Stack Overflow and Hacker News by name or
+handle. It checks confirmed addresses against breach databases, and searches GitHub code and
+commits for the addresses and handles you gave it. It reads the phone number for its country,
+area, carrier and line type without touching the network. It searches the web for the name,
+the number, and the two together, and keeps only the results that actually contain them.
 
 For a domain or a company, it reads DNS (and tells you whether the mail can be spoofed),
-the registration record, every subdomain that ever had a TLS certificate, the website itself
-(what it runs on, the addresses and numbers printed on it, the accounts it links to, what
-robots.txt hides), the hosts behind it with the open ports and CVEs Shodan has already seen,
+the registration record, every subdomain that ever had a TLS certificate or resolves in DNS,
+the website itself (what it runs on, the addresses and numbers printed on it, the accounts it
+links to, what robots.txt hides, which files sit in the Wayback Machine), its public page
+scans on urlscan, the hosts behind it with the open ports and CVEs Shodan has already seen,
 the GitHub organisation and its public members, and the company registries.
 
 Then it runs a second round on what the first round found: a handle a profile linked to, an
 address a commit carried, the site a bio pointed at, the host a domain resolves to.
+
+At the top of every run it prints **the picture**: a short, plain-language roll-up of what it
+all adds up to. Who this seems to be, where to reach them, where they are, what is worth
+closing, and the two or three links to open first. It is derived only from the findings below
+it, so it never claims more than the evidence.
 
 Everything is read-only and passive. footprint never logs in anywhere, never sends a message,
 never scans a port. It reads what is public and writes it down.
@@ -173,12 +194,16 @@ A shortened run on the bundled made-up person. Nothing here is real.
 | `github` | api.github.com | users with that display name, their profile, emails in their public commits |
 | `keybase` | keybase.io | people by name or handle, with the accounts they cryptographically proved they own |
 | `bluesky`, `wikidata`, `orcid`, `stackexchange` | public APIs | profiles, notable namesakes, researchers, developers with that name |
+| `scholar` | OpenAlex | researchers by name, with institutions, fields, citation counts and ORCID |
+| `hackernews` | HN Algolia | posts by a given handle, and threads that name the person |
+| `code` | GitHub code and commit search | where a given email, handle or domain shows up in public code (needs a token) |
 | `search` | Bing, Mojeek | pages that contain the name, the number, or both |
 | `domains` | DNS + the page | personal domains (firstlast.com and friends) that resolve, and whether they carry the name |
 | `dns` | the resolver | A/AAAA, name servers, mail provider, SPF, DMARC, TXT verifications (what the company uses) |
 | `registration` | RDAP | registrar, dates, registrant when not redacted; the owner of an IP block |
-| `subdomains` | crt.sh | every host that ever got a certificate, with vpn/staging/jira/mail flagged |
-| `website` | the site | stack, addresses and numbers printed on it, social links, robots.txt, security headers, cookies, Wayback history |
+| `subdomains` | crt.sh, hackertarget | every host that ever got a certificate or resolves in DNS, with vpn/staging/jira/mail flagged |
+| `urlscan` | urlscan.io | public page scans: when, what IP and server, the addresses it has resolved to over time |
+| `website` | the site | stack, addresses and numbers on it, social links, robots.txt, security headers, cookies, Wayback pages and files |
 | `hosts` | ipwho.is, Shodan InternetDB | location, network, reverse DNS, open ports and CVEs already seen by Shodan |
 | `company` | Wikidata, GitHub; OpenCorporates with a key | the organisation's entry, its GitHub org and public members, its registrations |
 | `dorks` | offline | the queries to run yourself in Google and the sites that block scripts |
@@ -186,11 +211,28 @@ A shortened run on the bundled made-up person. Nothing here is real.
 `footprint modules` prints this list. `--modules usernames,gravatar` runs only those,
 `--skip search` leaves one out, `--offline` keeps it to phone and dorks.
 
-Three environment variables make it better. `GITHUB_TOKEN` raises the GitHub rate limit (the
-anonymous one runs out after a couple of people; if you are logged in with the `gh` CLI its
-token is used automatically). `HIBP_API_KEY` adds Have I Been Pwned to the breach check.
-`OPENCORPORATES_API_KEY` turns on the company registry lookup, which stopped answering
-without one.
+A few environment variables make it better. `GITHUB_TOKEN` raises the GitHub rate limit and
+turns on the code and commit search (the anonymous limit runs out after a couple of people;
+if you are logged in with the `gh` CLI its token is used automatically). `HIBP_API_KEY` adds
+Have I Been Pwned to the breach check. `OPENCORPORATES_API_KEY` turns on the company registry
+lookup, which stopped answering without one.
+
+## A note on phone numbers
+
+Write a phone number with its country code first, so footprint knows where it is from:
+
+```bash
+footprint phone "+212 6 12 34 56 78"      # Morocco
+footprint phone "+33 6 12 34 56 78"       # France
+footprint phone "+1 415 555 0134"         # US / Canada
+```
+
+Spaces, dashes and brackets do not matter. If you only have the national form, add the
+two-letter country code so it can be read:
+
+```bash
+footprint phone "06 12 34 56 78" --country MA
+```
 
 ## What it cannot do
 

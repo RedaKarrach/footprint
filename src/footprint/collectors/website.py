@@ -99,6 +99,22 @@ SECURITY_HEADERS = {
 }
 
 
+_JUNK_EMAIL_DOMAINS = {"domain.com", "example.com", "example.org", "example.net", "email.com", "yourdomain.com", "yoursite.com", "sentry.io", "wixpress.com", "company.com", "mail.com", "test.com", "acme.com", "domain.tld", "yourcompany.com"}
+_JUNK_EMAIL_LOCALS = {"you", "your", "name", "firstname", "user", "username", "email", "info@example", "someone", "example", "test", "hello@example"}
+_JUNK_EMAIL_RE = re.compile(r"(@2x|@3x|\.(png|jpe?g|svg|gif|webp|js|css|woff2?|ttf))$|^[0-9a-f]{16,}@|@([0-9a-f]{8,}|sentry)", re.I)
+
+
+def is_real_email(e: str) -> bool:
+    """Drop template placeholders and asset filenames that look like addresses."""
+    e = e.lower()
+    if _JUNK_EMAIL_RE.search(e):
+        return False
+    local, _, dom = e.partition("@")
+    if dom in _JUNK_EMAIL_DOMAINS or local in _JUNK_EMAIL_LOCALS:
+        return False
+    return "." in dom and len(dom) >= 4
+
+
 def metas(html: str) -> dict[str, str]:
     out: dict[str, str] = {}
     for k, v in _META.findall(html):
@@ -187,7 +203,7 @@ async def one(domain: str, target: Target, ctx: Context) -> list[Finding]:
         if tech:
             out.append(Finding("website", "Runs on", ", ".join(tech), "website", Confidence.CONFIRMED, "from markup, script URLs and response headers", {"domain": domain, "tech": tech}, [], rp))
         text = strip_tags(html)
-        emails = sorted({e.lower() for e in _EMAIL.findall(html) if not e.lower().endswith((".png", ".jpg", ".svg", ".gif", ".webp", ".js", ".css"))})
+        emails = sorted({e.lower() for e in _EMAIL.findall(html) if is_real_email(e)})
         for e in emails[:10]:
             out.append(Finding("email", "On the website", e, "website", Confidence.CONFIRMED, f"printed on {domain}", {"email": e, "domain": domain}, [Pivot("email", e, Confidence.STRONG)], rp))
         for p in phones_in(text, target.country):
@@ -225,6 +241,26 @@ async def one(domain: str, target: Target, ctx: Context) -> list[Finding]:
     f_ts, f_url, l_ts, l_url = await wayback(domain, ctx)
     if f_ts:
         out.append(Finding("website", "Wayback Machine", f_url, "Wayback", Confidence.CONFIRMED, f"first snapshot {fmt_ts(f_ts)}" + (f", latest {fmt_ts(l_ts)}" if l_ts else ""), {"domain": domain, "first": fmt_ts(f_ts), "last": fmt_ts(l_ts), "first_url": f_url, "last_url": l_url}, [], rp))
+        out += await wayback_urls(domain, target, ctx)
+    return out
+
+
+_WB_INTERESTING = re.compile(r"\.(sql|bak|zip|tar|gz|env|log|xml|json|csv|xls|xlsx|pdf|conf|cfg|yml|yaml|git|pem|key)(\?|$)|/(admin|login|backup|dump|phpinfo|wp-config|config|\.env|\.git)", re.I)
+
+
+async def wayback_urls(domain: str, target: Target, ctx: Context) -> list[Finding]:
+    """The paths the Wayback Machine archived: old pages, forgotten files, admin corners."""
+    r, data = await ctx.http.get_json(
+        f"http://web.archive.org/cdx/search/cdx?url={domain}/*&output=json&fl=original&collapse=urlkey&limit=800",
+        source="Wayback",
+    )
+    if r is None or r.status_code != 200 or not isinstance(data, list) or len(data) < 2:
+        return []
+    urls = [row[0] for row in data[1:] if row]
+    hot = sorted({u for u in urls if _WB_INTERESTING.search(u)})[:20]
+    out = [Finding("website", "Archived URLs", f"https://web.archive.org/web/*/{domain}/*", "Wayback", Confidence.CONFIRMED, f"{len(urls)} distinct URLs archived; what a site used to expose is still readable here", {"domain": domain, "count": len(urls)}, [], target.pivot_round)]
+    if hot:
+        out.append(Finding("website", "Archived files worth a look", ", ".join(h.split(domain, 1)[-1][:50] for h in hot[:10]), "Wayback", Confidence.STRONG, "archived URLs that look like dumps, configs, backups or admin pages; open them through web.archive.org", {"domain": domain, "urls": hot}, [], target.pivot_round))
     return out
 
 

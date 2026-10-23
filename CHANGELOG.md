@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.2.0
+
+- A point-and-click version: `footprint web` starts a local server and opens a page where you
+  fill in a form and watch the findings stream in. Same engine, same sources, nothing leaves
+  your machine. Binds to localhost by default.
+- The picture: every run now opens with a plain-language roll-up of what the findings add up
+  to, the single best links to open first, and what is worth closing. Derived only from the
+  findings, so it never overclaims.
+- Deeper and more accurate research. New sources: OpenAlex (researchers, wider than ORCID),
+  Hacker News (posts by a handle, threads that name the person), GitHub code and commit search
+  (where an address, handle or domain appears in public code), urlscan.io (page scans and the
+  IPs a domain has used over time), and hackertarget DNS on top of crt.sh for subdomains. The
+  website collector now lists the pages and files sitting in the Wayback Machine.
+- Placeholder addresses scraped from pages (`you@domain.com`, `name@example.com`) are filtered
+  out, so they no longer get breach-checked or shown as contacts.
+- The menu and `--phone` help now spell out the expected format: country code first, like
+  `+212 6 12 34 56 78`.
+
 ## 0.1.0
 
 First release.

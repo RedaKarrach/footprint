@@ -29,7 +29,9 @@ jobs:
       - name: Smoke test
         run: |
           uv run footprint --help
+          uv run footprint web --help > /dev/null
           uv run footprint sites > /dev/null
           uv run footprint candidates "Ada Lovelace" > /dev/null
-          uv run footprint demo > /dev/null
+          uv run footprint demo person > /dev/null
+          uv run footprint demo company > /dev/null
         shell: bash

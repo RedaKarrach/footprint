@@ -13,7 +13,7 @@ from footprint.findings import Confidence, Finding
 from footprint.target import Target
 
 NAME = "subdomains"
-DESCRIPTION = "Subdomains seen in TLS certificates (crt.sh), with the interesting ones flagged"
+DESCRIPTION = "Subdomains from TLS certificates (crt.sh) and DNS (hackertarget), interesting ones flagged"
 OFFLINE = False
 PIVOT = False
 
@@ -23,10 +23,8 @@ LIMIT = 80
 
 async def one(domain: str, target: Target, ctx: Context) -> list[Finding]:
     r, data = await ctx.http.get_json(f"https://crt.sh/?q={quote('%.' + domain)}&output=json", source="crt.sh")
-    if r is None or r.status_code != 200 or not isinstance(data, list):
-        return []
     first_seen: dict[str, str] = {}
-    for row in data:
+    for row in data if isinstance(data, list) else []:
         for name in str(row.get("name_value", "")).split("\n"):
             name = name.strip().lower().lstrip("*.")
             if not name or not name.endswith("." + domain) or name == domain:
@@ -34,19 +32,41 @@ async def one(domain: str, target: Target, ctx: Context) -> list[Finding]:
             seen = (row.get("not_before") or "")[:10]
             if name not in first_seen or (seen and seen < first_seen[name]):
                 first_seen[name] = seen
+    # hackertarget resolves live DNS, so it catches hosts that never got a public cert.
+    ht = await ctx.http.get(f"https://api.hackertarget.com/hostsearch/?q={domain}", source="hackertarget")
+    extra_live: set[str] = set()
+    if ht is not None and ht.status_code == 200 and "," in ht.text and "API count exceeded" not in ht.text:
+        for line in ht.text.splitlines():
+            host = line.split(",")[0].strip().lower()
+            if host.endswith("." + domain) and host != domain:
+                if host not in first_seen:
+                    extra_live.add(host)
+                first_seen.setdefault(host, "")
+    if not first_seen:
+        return []
     names = sorted(first_seen, key=lambda n: (not INTERESTING.match(n), n))
     out: list[Finding] = []
     for n in names[:LIMIT]:
         hot = bool(INTERESTING.match(n))
+        live = n in extra_live
+        src = "hackertarget" if live else "crt.sh"
+        if first_seen[n]:
+            why = f"certificate first seen {first_seen[n]}"
+        elif live:
+            why = "resolves in DNS (no public certificate)"
+        else:
+            why = "seen in a certificate"
+        if hot:
+            why += "; the name suggests an internal or admin system"
         out.append(
             Finding(
                 "subdomain",
                 "Interesting host" if hot else "Host",
                 n,
-                "crt.sh",
+                src,
                 Confidence.CONFIRMED,
-                (f"certificate first seen {first_seen[n]}" if first_seen[n] else "seen in a certificate") + ("; the name suggests an internal or admin system" if hot else ""),
-                {"domain": domain, "first_seen": first_seen[n], "interesting": hot},
+                why,
+                {"domain": domain, "first_seen": first_seen[n], "interesting": hot, "live": live},
                 [],
                 target.pivot_round,
             )

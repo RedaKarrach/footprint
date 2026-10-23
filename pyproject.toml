@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "footprint"
-version = "0.1.0"
+version = "0.2.0"
 description = "What can a stranger find out about you from a name and a phone number? Passive OSINT, one command, a report you can act on."
 readme = "README.md"
 license = { text = "MIT" }
@@ -45,7 +45,7 @@ footprint = "footprint.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-footprint = ["data/*.json"]
+footprint = ["data/*.json", "data/*.html", "data/*.js"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

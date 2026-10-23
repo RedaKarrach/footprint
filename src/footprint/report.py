@@ -29,6 +29,10 @@ a { color:var(--cyan); text-decoration:none; } a:hover { text-decoration:underli
 code { background:#1a160f; padding:1px 5px; border-radius:3px; }
 details summary { cursor:pointer; color:var(--dim); margin:6px 0; }
 .foot { margin-top:40px; color:var(--dim); font-size:12px; border-top:1px dashed var(--line); padding-top:12px; }
+.picture { border-color:var(--text); }
+.pic-label { color:var(--dim); font-size:11px; text-transform:uppercase; letter-spacing:.1em; margin-bottom:6px; }
+.pic-head { color:var(--acc); font-weight:600; font-size:15px; margin-bottom:6px; }
+.pic-val { color:var(--text); } .pic-warn { color:var(--red); }
 """
 
 
@@ -92,6 +96,22 @@ def render(result: Result) -> str:
         + "</div></div>"
     )
 
+    from footprint.picture import picture
+
+    pic = picture(result)
+    if pic:
+        rows = ""
+        if pic.headline:
+            rows += f"<div class='pic-head'>{esc(pic.headline)}</div>"
+        for label, text in pic.lines:
+            cls = "pic-warn" if label == "worth closing" else "pic-val"
+            rows += f"<div><span class='dim'>{esc(label)}:</span> <span class='{cls}'>{esc(text)}</span></div>"
+        if pic.open_first:
+            rows += "<div class='dim' style='margin-top:6px'>open first:</div>"
+            for what, url in pic.open_first:
+                rows += f"<div>&nbsp;&nbsp;<span class='k'>{esc(what)}</span> {link(url)}</div>"
+        parts.append(f"<div class='panel picture'><div class='pic-label'>the picture</div>{rows}</div>")
+
     def section(title: str, body: str) -> None:
         if body:
             parts.append(f"<h2>{esc(title)}</h2>{body}")
@@ -113,6 +133,7 @@ def render(result: Result) -> str:
     section("Email addresses", generic(result.by_category("email"), "Address", linked=False))
     breaches = result.by_category("breach")
     section(f"Breaches ({len(breaches)})", table(["Address", "Breach", "When", "Exposed", "Via"], [[esc(f.details.get("email", "")), f"<span class='k'>{esc(f.title)}</span>", esc(str(f.details.get("date", ""))[:10]), esc(f.details.get("data", "")), f"<span class='dim'>{esc(f.source)}</span>"] for f in sorted(breaches, key=lambda f: (f.details.get("email", ""), str(f.details.get("date", ""))))]))
+    section("In public code", generic(result.by_category("code"), "Identifier", linked=False))
     section("Domains", generic(result.by_category("domain"), "Domain"))
     section("DNS", generic(result.by_category("dns"), "Record", linked=False))
     section("Website", generic(result.by_category("website"), "Value"))

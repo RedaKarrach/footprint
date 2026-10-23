@@ -23,11 +23,13 @@ from footprint.output import render
 from footprint.report import render as render_html
 from footprint.target import Target, email_candidates, parse_name, username_candidates
 
+PHONE_EXAMPLE = "+212 6 12 34 56 78, +33 6 12 34 56 78 or +1 415 555 0134"
+
 MENU = """
   What do you have?
 
     1  a person          a name, and whatever else you know about them
-    2  a phone number
+    2  a phone number    with the country code first: +212 6 12 34 56 78
     3  an email address
     4  a handle          a username, from anywhere
     5  a domain          a website or a mail domain
@@ -196,15 +198,15 @@ def menu() -> None:
     kwargs: dict = {}
     if choice == 1:
         kwargs["name"] = click.prompt("  full name")
-        kwargs["phone"] = click.prompt("  phone number, +country first (enter to skip)", default="", show_default=False) or None
+        kwargs["phone"] = click.prompt(f"  phone number, like {PHONE_EXAMPLE} (enter to skip)", default="", show_default=False) or None
         kwargs["emails"] = tuple(e for e in click.prompt("  email addresses, comma-separated (enter to skip)", default="", show_default=False).split(",") if e.strip())
         kwargs["usernames"] = tuple(u for u in click.prompt("  handles, comma-separated (enter to skip)", default="", show_default=False).split(",") if u.strip())
         kwargs["company"] = click.prompt("  where they work (enter to skip)", default="", show_default=False) or None
         kwargs["location"] = click.prompt("  city or country (enter to skip)", default="", show_default=False) or None
     elif choice == 2:
-        kwargs["phone"] = click.prompt("  phone number")
+        kwargs["phone"] = click.prompt(f"  phone number, like {PHONE_EXAMPLE}")
         if not kwargs["phone"].strip().startswith("+"):
-            kwargs["country"] = click.prompt("  two-letter country code of the number", default="", show_default=False) or None
+            kwargs["country"] = click.prompt("  the number has no +country code: which country is it from? (two letters, like MA, FR, US)", default="", show_default=False) or None
         kwargs["name"] = click.prompt("  a name to go with it (enter to skip)", default="", show_default=False)
     elif choice == 3:
         kwargs["emails"] = (click.prompt("  email address"),)
@@ -228,7 +230,7 @@ def menu() -> None:
 def target_options(f):  # noqa: ANN001, ANN201
     for opt in reversed(
         [
-            click.option("--phone", "-p", help="Phone number, ideally with the country code: +212612345678"),
+            click.option("--phone", "-p", help=f"Phone number with the country code first: {PHONE_EXAMPLE}. Spaces and dashes are fine. Without a +code, add --country"),
             click.option("--email", "-e", multiple=True, help="A known email address (repeatable)"),
             click.option("--username", "-u", multiple=True, help="A known handle (repeatable)"),
             click.option("--url", multiple=True, help="A known personal site (repeatable)"),
@@ -270,12 +272,14 @@ def person(name: tuple[str, ...], phone, email, username, url, company, domain, 
 @main.command()
 @click.argument("number")
 @click.option("--name", "-n", default="", help="A name to go with the number")
-@click.option("--country", help="Two-letter country code, when the number has no +cc")
+@click.option("--country", help="Two-letter country code (MA, FR, US) when the number is written without its +code")
 @run_options
 def phone(number: str, name: str, country: str | None, **run) -> None:  # noqa: ANN001
     """A phone number.
 
-    Country, area, carrier, line type, and where the number appears online.
+    Write it with the country code first: +212 6 12 34 56 78, +33 6 12 34 56 78,
+    +1 415 555 0134. Spaces and dashes do not matter. A number without +code
+    needs --country MA (or FR, US...).
     """
     execute(make_target(name, phone=number, country=country), **run)
 
@@ -388,6 +392,22 @@ def list_modules() -> None:
         m = load(n)
         tags = " ".join(t for t in ["offline" if m.OFFLINE else "", "round two" if m.PIVOT else ""] if t)
         click.echo(f"{n:<14} {m.DESCRIPTION}" + (f"  [{tags}]" if tags else ""))
+
+
+@main.command()
+@click.option("--host", default="127.0.0.1", show_default=True, help="Address to bind. 127.0.0.1 is this machine only; 0.0.0.0 opens it to your network")
+@click.option("--port", default=8713, show_default=True, help="Port to serve on")
+@click.option("--no-open", is_flag=True, help="Do not open a browser automatically")
+def web(host: str, port: int, no_open: bool) -> None:
+    """Open the point-and-click version in a browser.
+
+    Starts a small server on your own machine and opens a page where you fill in
+    what you have and watch the findings arrive. Same engine as the CLI, same
+    sources, nothing leaves your computer. Ctrl+C stops it.
+    """
+    from footprint.web import serve
+
+    serve(host=host, port=port, open_browser=not no_open)
 
 
 @main.command()

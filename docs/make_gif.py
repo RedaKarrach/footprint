@@ -171,7 +171,7 @@ def main() -> None:
     durations: list[int] = []
     scene(scene1, 'footprint person "Imogen Thackwray" -p "+44 20 7946 0958" -u imogen_tk', "footprint: what a stranger can find from a name and a number", frames, durations, hold=20)
     scene(scene2, 'footprint company "Halvard Logistics" -d halvardlogistics.example', "footprint: the same for a company and its domain", frames, durations, note="# and a company, from its name and domain", hold=24)
-    pal = [f.quantize(colors=96, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE) for f in frames]
+    pal = [f.quantize(colors=64, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE) for f in frames]
     pal[0].save(out, save_all=True, append_images=pal[1:], duration=durations, loop=0, optimize=True, disposal=1)
     size = out.stat().st_size
     print(f"wrote {out}: {len(frames)} frames, {frames[0].size[0]}x{frames[0].size[1]}, {size / 1024:.0f} KB, {sum(durations) / 1000:.1f} s")

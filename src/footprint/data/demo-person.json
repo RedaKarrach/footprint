@@ -41,7 +41,10 @@
     "bluesky",
     "wikidata",
     "orcid",
+    "scholar",
     "stackexchange",
+    "hackernews",
+    "code",
     "search",
     "domains"
   ],
@@ -56,7 +59,7 @@
     "identity": {
       "confirmed": 0,
       "strong": 1,
-      "lead": 1,
+      "lead": 2,
       "info": 0
     },
     "company": {
@@ -66,7 +69,7 @@
       "info": 0
     },
     "profile": {
-      "confirmed": 3,
+      "confirmed": 4,
       "strong": 6,
       "lead": 17,
       "info": 0
@@ -80,6 +83,12 @@
     "breach": {
       "confirmed": 0,
       "strong": 3,
+      "lead": 0,
+      "info": 0
+    },
+    "code": {
+      "confirmed": 1,
+      "strong": 1,
       "lead": 0,
       "info": 0
     },
@@ -869,6 +878,83 @@
         "username": "imogen_tk",
         "display_name": "Imogen",
         "category": "other"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "profile",
+      "title": "Hacker News",
+      "value": "https://news.ycombinator.com/user?id=imogen_tk",
+      "source": "Hacker News",
+      "confidence": "confirmed",
+      "evidence": "handle you gave; 47 posts/comments / latest: Show HN: a tiny plant-watering reminder in p5.js",
+      "details": {
+        "username": "imogen_tk",
+        "posts": 47,
+        "category": "dev"
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "identity",
+      "title": "OpenAlex author",
+      "value": "https://orcid.org/0000-0002-1825-0097",
+      "source": "OpenAlex",
+      "confidence": "lead",
+      "evidence": "name matches; academic namesakes are common / Imogen Thackwray / University of Leeds / 4 works, cited 12 / Design education",
+      "details": {
+        "display_name": "Imogen Thackwray",
+        "institutions": [
+          "University of Leeds"
+        ],
+        "topics": [
+          "Design education"
+        ],
+        "orcid": "https://orcid.org/0000-0002-1825-0097",
+        "works": 4,
+        "cited_by": 12
+      },
+      "pivots": [],
+      "round": 0
+    },
+    {
+      "category": "code",
+      "title": "Commits by this address",
+      "value": "imogen@thackwray.example",
+      "source": "GitHub commits",
+      "confidence": "strong",
+      "evidence": "41 commit(s) as Imogen Thackwray in imogenthackwray/plant-reminder, imogenthackwray/riso-zine-tools",
+      "details": {
+        "email": "imogen@thackwray.example",
+        "total": 41,
+        "authors": [
+          "Imogen Thackwray"
+        ],
+        "repos": [
+          "imogenthackwray/plant-reminder",
+          "imogenthackwray/riso-zine-tools"
+        ],
+        "example": "https://github.com/imogenthackwray/plant-reminder/commit/abc"
+      },
+      "pivots": [],
+      "round": 1
+    },
+    {
+      "category": "code",
+      "title": "Handle in public code",
+      "value": "imogen_tk",
+      "source": "GitHub code",
+      "confidence": "confirmed",
+      "evidence": "6 file(s), e.g. imogenthackwray/dotfiles/.gitconfig",
+      "details": {
+        "term": "imogen_tk",
+        "total": 6,
+        "repos": [
+          "imogenthackwray/dotfiles"
+        ],
+        "example": "https://github.com/imogenthackwray/dotfiles/blob/main/.gitconfig"
       },
       "pivots": [],
       "round": 0

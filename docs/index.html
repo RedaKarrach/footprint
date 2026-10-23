@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>footprint</title>
-<meta name="description" content="What can a stranger find out from a name, a number, a domain or a company? footprint asks the public sources, says how sure it is, and runs a second round on what it found. Eight questions, one command each.">
+<meta name="description" content="What can a stranger find out from a name, a number, a domain or a company? footprint asks the public sources, says how sure it is, runs a second round on what it found, and boils it down to the picture. Ten questions, one command each.">
 <meta property="og:title" content="footprint">
-<meta property="og:description" content="What a stranger can find from a name and a number. Eight questions, one command each.">
+<meta property="og:description" content="What a stranger can find from a name and a number. Ten questions, one command each.">
 <meta property="og:image" content="https://redakarrach.github.io/footprint/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
@@ -71,7 +71,7 @@
 |  _|| |_| | |_| || | |  __/|  _ &lt; | || |\  | | |
 |_|   \___/ \___/ |_| |_|   |_| \_\___|_| \_| |_|</pre>
     <p class="tag"><b>what a stranger can find from a name and a number</b> &middot; MIT &middot; <a href="https://github.com/RedaKarrach/footprint">github.com/RedaKarrach/footprint</a></p>
-    <p class="intro"><span class="k">What this is for.</span> Someone gets a strange call, or a message that knows a bit too much about them, and asks how they got it. The answer is usually boring: it was already out there, in ten places, and someone put it on one screen. footprint is that screen. You give it what you have, a name, a number, an email, a handle, a domain, a company, and it asks the public sources the way a patient stranger would: sixty sites for the handles, Gravatar, the breach databases, GitHub, Keybase, DNS, the certificate logs, Shodan, the company registers. It says what it found and how sure it is, then runs a second round on what it found.<br><br>Eight questions, one command each. Everything below is what footprint really prints, on a made-up person and a made-up company. Run it on yourself first.<br><br><span class="k">Press enter, or tap the command line, to run the first one.</span></p>
+    <p class="intro"><span class="k">What this is for.</span> Someone gets a strange call, or a message that knows a bit too much about them, and asks how they got it. The answer is usually boring: it was already out there, in ten places, and someone put it on one screen. footprint is that screen. You give it what you have, a name, a number, an email, a handle, a domain, a company, and it asks the public sources the way a patient stranger would: sixty sites for the handles, Gravatar, the breach databases, GitHub code and commits, Keybase, OpenAlex, Hacker News, DNS, the certificate logs, urlscan, the Wayback Machine, Shodan, the company registers. It says what it found and how sure it is, runs a second round on what it found, and ends with the picture: who or what this is, in plain words.<br><br>Ten questions, one command each. Everything below is what footprint really prints, on a made-up person and a made-up company. Run it on yourself first.<br><br><span class="k">Press enter, or tap the command line, to run the first one.</span></p>
   </div>
   <div id="steps"></div>
   <div class="fin hidden" id="fin">
@@ -80,6 +80,7 @@
       <pre class="out"><span class="ps1">$</span> uv tool install git+https://github.com/RedaKarrach/footprint
 <span class="c"># or: pipx install git+https://github.com/RedaKarrach/footprint</span>
 <span class="ps1">$</span> footprint                                                  <span class="c"># the menu: what do you have?</span>
+<span class="ps1">$</span> footprint web                                              <span class="c"># the same thing, click instead of type, on your machine</span>
 <span class="ps1">$</span> footprint person "Jane Doe" -p "+1 415 555 0134" -u janedoe   <span class="c"># a person, from whatever you know</span>
 <span class="ps1">$</span> footprint phone "+1 415 555 0134"                           <span class="c"># a number on its own</span>
 <span class="ps1">$</span> footprint email jane@example.com                            <span class="c"># Gravatar, breaches, the mail domain</span>

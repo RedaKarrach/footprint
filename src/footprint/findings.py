@@ -26,6 +26,7 @@ CATEGORIES = {
     "profile": "Profiles",
     "email": "Email addresses",
     "breach": "Breaches",
+    "code": "In public code",
     "domain": "Domains",
     "dns": "DNS",
     "subdomain": "Subdomains",

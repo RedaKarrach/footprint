@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>footprint</title>
+<style>
+  :root { --bg:#0a0908; --panel:#14110c; --line:#2a2416; --acc:#f5b841; --acc-dim:#8a6a1f; --text:#e8e2d6; --dim:#8c8578; --green:#5ff28a; --cyan:#7fd7ff; --red:#ff6b6b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.55 "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; -webkit-font-smoothing:antialiased; }
+  a { color:var(--cyan); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:1080px; margin:0 auto; padding:22px 16px 80px; }
+  header { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; border-bottom:1px solid var(--line); padding-bottom:12px; }
+  header h1 { color:var(--acc); font-size:24px; margin:0; letter-spacing:1px; }
+  header .tag { color:var(--dim); font-size:13px; }
+  header .tag b { color:var(--text); font-weight:400; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:16px; margin:16px 0; }
+  .kinds { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+  .kinds button { font:inherit; background:transparent; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:8px 12px; cursor:pointer; }
+  .kinds button:hover { border-color:var(--acc-dim); }
+  .kinds button.on { background:var(--acc); color:#1d1402; border-color:var(--acc); font-weight:600; }
+  .fields { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  @media (max-width:620px){ .fields { grid-template-columns:1fr; } }
+  .field { display:flex; flex-direction:column; gap:3px; }
+  .field.full { grid-column:1 / -1; }
+  label { color:var(--dim); font-size:12px; }
+  label .hint { color:var(--acc-dim); }
+  input[type=text] { font:inherit; background:#0d0b09; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:9px 10px; }
+  input[type=text]:focus { outline:none; border-color:var(--acc); }
+  .go { margin-top:14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .go button { font:inherit; font-weight:600; background:var(--acc); color:#1d1402; border:0; border-radius:6px; padding:10px 20px; cursor:pointer; }
+  .go button:disabled { opacity:.5; cursor:default; }
+  .go .note { color:var(--dim); font-size:12px; }
+  .progress { margin:14px 0; color:var(--dim); font-size:12.5px; min-height:18px; }
+  .progress .run { color:var(--acc); }
+  .bar { height:3px; background:var(--line); border-radius:2px; overflow:hidden; margin-top:6px; }
+  .bar i { display:block; height:100%; width:0; background:var(--acc); transition:width .3s; }
+  .picture { border-color:var(--text); }
+  .pic-label { color:var(--dim); font-size:11px; text-transform:uppercase; letter-spacing:.12em; margin-bottom:8px; }
+  .pic-head { color:var(--acc); font-weight:600; font-size:16px; margin-bottom:8px; }
+  .pic-row { margin:2px 0; } .pic-row .l { color:var(--dim); } .pic-row .warn { color:var(--red); }
+  .counts { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:6px; }
+  .c-confirmed { color:var(--green); font-weight:600; } .c-strong { color:var(--acc); font-weight:600; } .c-lead { color:var(--cyan); } .c-info { color:var(--dim); }
+  h2 { color:var(--acc); font-size:15px; margin:26px 0 8px; border-bottom:1px dashed var(--line); padding-bottom:5px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th { text-align:left; color:var(--dim); font-weight:400; border-bottom:1px solid var(--line); padding:4px 8px; }
+  td { padding:5px 8px; border-bottom:1px solid #1a160f; vertical-align:top; word-break:break-word; }
+  .k { color:var(--text); font-weight:600; } .dim { color:var(--dim); } .snip { color:var(--dim); font-size:12px; }
+  .downloads { margin:18px 0; display:flex; gap:12px; flex-wrap:wrap; }
+  .downloads a { border:1px solid var(--line); border-radius:6px; padding:7px 12px; }
+  .err { color:var(--red); }
+  .hidden { display:none; }
+  footer { margin-top:40px; color:var(--dim); font-size:12px; border-top:1px dashed var(--line); padding-top:12px; }
+  .lead-group { margin:4px 0; } .lead-group .h { color:var(--cyan); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>footprint</h1>
+    <span class="tag"><b>what a stranger can find from a name, a number, a domain or a company</b> &middot; running on your machine</span>
+  </header>
+
+  <div class="card" id="form">
+    <div class="kinds" id="kinds"></div>
+    <div class="fields" id="fields"></div>
+    <div class="go">
+      <button id="run">look</button>
+      <span class="note" id="formnote"></span>
+    </div>
+  </div>
+
+  <div class="progress hidden" id="progress"><span id="progtext"></span><div class="bar"><i id="progbar"></i></div></div>
+  <div id="out"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
