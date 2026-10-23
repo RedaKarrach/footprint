@@ -51,9 +51,15 @@ footprint web
 
 That starts a small server on your own machine and opens a page where you fill in a
 form and watch the findings arrive live. It is the same engine, the same sources,
-and nothing leaves your computer. It is for you, on your laptop, or on a box you
-control. It is not meant to be hosted as a public "look anyone up" site, and it
-will not pretend to be one.
+and nothing leaves your computer.
+
+There is also a **public build** for a shareable link: `footprint web --public` (and the
+`Dockerfile` the free hosts use) serves a recon tool for **domains, companies, IPs and
+handles** only. It will not look a person up by name, phone or email, the page says so,
+and the server refuses it even if the request is crafted by hand. That line is on
+purpose: a one-click site where anyone types a stranger's name and number is a doxing
+tool, so the person lookups stay on the machine of whoever runs them.
+[docs/DEPLOY.md](docs/DEPLOY.md) puts the public build online for free in a few clicks.
 
 ## What it does
 

@@ -21,13 +21,20 @@ const CATS = [
 const CONF_RANK = { confirmed: 3, strong: 2, lead: 1, info: 0 };
 
 let kind = "person";
+let MODE = { public: false, allowed: KINDS.map((k) => k.id) };
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const linkify = (u, t) => (/^https?:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t || u)}</a>` : esc(t || u));
 
+function visibleKinds() {
+  return KINDS.filter((k) => MODE.allowed.includes(k.id));
+}
+
 function drawForm() {
+  const kinds = visibleKinds();
+  if (!kinds.some((k) => k.id === kind)) kind = kinds[0].id;
   const kc = document.getElementById("kinds");
   kc.innerHTML = "";
-  KINDS.forEach((k) => {
+  kinds.forEach((k) => {
     const b = document.createElement("button");
     b.textContent = k.label;
     b.className = k.id === kind ? "on" : "";
@@ -37,7 +44,8 @@ function drawForm() {
   const fc = document.getElementById("fields");
   fc.innerHTML = "";
   const spec = KINDS.find((k) => k.id === kind);
-  spec.fields.forEach(([name, label, ph, req]) => {
+  const fields = MODE.public ? spec.fields.filter(([n]) => !["name", "phone", "email", "location"].includes(n)) : spec.fields;
+  fields.forEach(([name, label, ph, req]) => {
     const wrap = document.createElement("div");
     wrap.className = "field" + (spec.fields.length === 1 || label.length > 24 ? " full" : "");
     const hint = name === "phone" ? ` <span class="hint">(${esc(PHONE_HINT)})</span>` : "";
@@ -199,6 +207,20 @@ function rows(fs, cat) {
     fs.map((f) => `<tr><td class="k">${esc(f.title)}</td><td>${confSpan(f.confidence)}</td><td>${linkify(f.value)}</td><td class="dim">${esc(f.evidence)}</td></tr>`).join("") + "</table>";
 }
 
-drawForm();
+function applyMode() {
+  const tag = document.querySelector("header .tag");
+  if (MODE.public) {
+    if (tag) tag.innerHTML = "<b>look up a domain, a company, an IP or a handle</b> &middot; a public, read-only recon tool";
+    const banner = document.createElement("div");
+    banner.className = "card";
+    banner.style.borderColor = "var(--acc-dim)";
+    banner.innerHTML = '<div class="dim">This is the public build: it looks up <b>infrastructure and handles</b>, not people. To research a person by name, phone or email, run footprint on your own machine: <a href="https://github.com/RedaKarrach/footprint" target="_blank" rel="noopener">github.com/RedaKarrach/footprint</a>. Everything it reads is already public.</div>';
+    const form = document.getElementById("form");
+    form.parentNode.insertBefore(banner, form);
+  }
+  drawForm();
+}
+
+fetch("mode").then((r) => r.json()).then((m) => { MODE = m; applyMode(); }).catch(() => drawForm());
 document.getElementById("run").onclick = run;
 document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.tagName === "INPUT") run(); });

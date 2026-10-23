@@ -395,19 +395,23 @@ def list_modules() -> None:
 
 
 @main.command()
-@click.option("--host", default="127.0.0.1", show_default=True, help="Address to bind. 127.0.0.1 is this machine only; 0.0.0.0 opens it to your network")
+@click.option("--host", default="127.0.0.1", show_default=True, help="Address to bind. 127.0.0.1 is this machine only; 0.0.0.0 opens it to your network or a host")
 @click.option("--port", default=8713, show_default=True, help="Port to serve on")
 @click.option("--no-open", is_flag=True, help="Do not open a browser automatically")
-def web(host: str, port: int, no_open: bool) -> None:
+@click.option("--public", is_flag=True, help="Public build: domains, companies, IPs and handles only, no name/phone/email lookups, with a per-visitor rate limit. Use this for any instance strangers can reach")
+def web(host: str, port: int, no_open: bool, public: bool) -> None:
     """Open the point-and-click version in a browser.
 
     Starts a small server on your own machine and opens a page where you fill in
     what you have and watch the findings arrive. Same engine as the CLI, same
     sources, nothing leaves your computer. Ctrl+C stops it.
+
+    Add --public to run the shareable build (no person lookups) that the Docker
+    image and the free hosts use. See docs/DEPLOY.md to put it online.
     """
     from footprint.web import serve
 
-    serve(host=host, port=port, open_browser=not no_open)
+    serve(host=host, port=port, open_browser=not no_open, public=public)
 
 
 @main.command()

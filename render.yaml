@@ -1,0 +1,14 @@
+# Render blueprint: deploy the public footprint web tool straight from this repo.
+# In Render, New -> Blueprint, pick this repo, and it reads this file.
+services:
+  - type: web
+    name: footprint
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: FOOTPRINT_PUBLIC
+        value: "1"
+      # Optional: add your own keys in the Render dashboard for higher limits.
+      # - key: GITHUB_TOKEN
+      #   sync: false

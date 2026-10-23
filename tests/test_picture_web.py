@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import pytest
+
 from footprint.findings import Confidence, Finding, Result
 from footprint.picture import picture
 from footprint.web import clean_domain, picture_dict, target_from_query
@@ -76,6 +78,31 @@ def test_target_from_query_domain_and_ip():
     assert t.domains == ["acme.example"]
     t2 = target_from_query({"kind": ["ip"], "ip": ["1.2.3.4"]})
     assert t2.ips == ["1.2.3.4"]
+
+
+def test_public_mode_allows_recon():
+    t = target_from_query({"kind": ["domain"], "domain": ["acme.example"]}, public=True)
+    assert t.domains == ["acme.example"]
+    t2 = target_from_query({"kind": ["username"], "username": ["acme"]}, public=True)
+    assert t2.usernames == ["acme"]
+
+
+def test_public_mode_refuses_people():
+    for q in (
+        {"kind": ["person"], "name": ["Jane Doe"]},
+        {"kind": ["phone"], "phone": ["+15551234567"]},
+        {"kind": ["email"], "email": ["jane@example.com"]},
+        {"kind": ["domain"], "domain": ["acme.example"], "name": ["Jane"]},
+        {"kind": ["domain"], "domain": ["acme.example"], "phone": ["+15551234567"]},
+    ):
+        with pytest.raises(ValueError):
+            target_from_query(q, public=True)
+
+
+def test_public_mode_strips_person_fields_even_if_allowed_kind():
+    # a name smuggled onto a username lookup is refused, not silently used
+    with pytest.raises(ValueError):
+        target_from_query({"kind": ["username"], "username": ["acme"], "name": ["Jane Doe"]}, public=True)
 
 
 def test_picture_dict_shape():
