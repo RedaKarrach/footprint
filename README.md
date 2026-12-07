@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/assets/logo-wordmark.svg" width="860" alt="footprint: what a stranger can find from a name and a number"></p>
+<p align="center"><img src="docs/assets/logo-wordmark.png" width="860" alt="footprint: what a stranger can find from a name and a number"></p>
 
 # footprint
 
